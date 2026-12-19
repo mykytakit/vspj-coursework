@@ -1,0 +1,23 @@
+SOUHRN VSECH EXPERIMENTU PROJEKTU
+======================================
+
+Experiment         | Varianta                  |   %konv |  medianEpoch |    meanMSE |  uspesnost
+----------------------------------------------------------------------------------------------------
+Baseline           | 2-2-1 / sig / Xav / lr=1  |   76.7% |         2581 |     0.0383 |     3.57/4
+E1 aktivace        | sigmoid                   |   76.7% |         2581 |     0.0384 |     3.57/4
+E1 aktivace        | tanh                      |   63.3% |          569 |     0.0522 |     3.27/4
+E1 aktivace        | relu                      |   23.3% |          338 |     0.1454 |     2.87/4
+E1 aktivace        | prahova                   |    0.0% |          NaN |     0.1765 |     2.73/4
+E2 architektura    | 2-1-1                     |    0.0% |          NaN |     0.1733 |     2.93/4
+E2 architektura    | 2-2-1                     |   76.7% |         2581 |     0.0384 |     3.57/4
+E2 architektura    | 2-4-1                     |  100.0% |         2236 |     0.0100 |     4.00/4
+E2 architektura    | 2-8-1                     |  100.0% |         2228 |     0.0100 |     4.00/4
+E3 inicializace    | nulova                    |    0.0% |          NaN |     0.2500 |     2.00/4
+E3 inicializace    | mala_nahodna              |   86.7% |         4410 |     0.0247 |     3.83/4
+E3 inicializace    | xavier                    |   76.7% |         2581 |     0.0384 |     3.57/4
+E3 inicializace    | he                        |   76.7% |         2510 |     0.0384 |     3.57/4
+E4 learning rate   | lr=0.01                   |    0.0% |          NaN |     0.2484 |     2.07/4
+E4 learning rate   | lr=0.10                   |    0.0% |          NaN |     0.2055 |     2.77/4
+E4 learning rate   | lr=1.00                   |   76.7% |         2581 |     0.0384 |     3.57/4
+E4 learning rate   | lr=3.00                   |   80.0% |          876 |     0.0330 |     3.60/4
+E4 learning rate   | lr=10.00                  |   80.0% |          265 |     0.0330 |     3.60/4

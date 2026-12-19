@@ -1,0 +1,19 @@
+=== Vyhodnoceni na testovacim setu ===
+Presnost: 88.71 % (652 / 735)
+Prumerny cas klasifikace: 0.0066 s/obrazek
+Confusion matrix ulozena do confusion_matrix.png
+
+--- Presnost pro jednotlive tridy ---
+  daisy                 85.83 %  (109/127)
+  dandelion             93.33 %  (168/180)
+  roses                 83.59 %  (107/128)
+  sunflowers            91.43 %  (128/140)
+  tulips                87.50 %  (140/160)
+
+Pocet spatne klasifikovanych obrazku: 83 / 735
+Chyby ulozeny do chybne_klasifikace.png
+
+=== Detailni analyza chyb (top-5 predikce) ===
+
+Detailni analyza chyb ulozena do ..\error-analysis\top5_chyby.txt
+Histogram top-1 skore chyb ulozen do ..\error-analysis\histogram_top1_chyby.png

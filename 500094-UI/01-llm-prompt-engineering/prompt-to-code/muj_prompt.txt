@@ -1,0 +1,39 @@
+Vygeneruj MATLAB funkci prime_factors(N), která vrati vsechny prvoctinitele cisla N.
+
+Požadavky:
+
+1. Formát vstupu a výstupu:
+   - Vstup: N (celočíselná hodnota)
+   - Výstup: vektor prvočinitelů (napr. prime_factors(12) -> [2, 2, 3])
+   
+2. Algoritmus:
+   - Pouzij iterativni deleni od 2 az po odmocninu z N
+   - Opakuj deleni dokud se N deli beze zbytku
+   - Pokud po deleni zustane N>1, pridej N jako posledni prvek
+   
+3. Komentare:
+   - Pouzij ceske komentare, bez diakritiky
+   - Kazdy hlavni krok algoritmu okomentuj
+   
+4. Hlavičkovy komentar:
+   - Popis funkce, vstup, vystup
+   - Priklady pouziti: 
+       prime_factors(12) -> [2, 2, 3]
+       prime_factors(100) -> [2, 2, 5, 5]
+       prime_factors(17) -> [17]
+       prime_factors(1) -> []
+       
+5. Edge cases:
+   - N = 1 -> vrati prazdny vektor
+   - N je primo cislo -> vrati samotne N
+   - N <= 0 -> vypis chybovou hlasku
+   
+6. Mereni casu:
+   - Pouzij tic / toc a vypis dobu vypoctu
+   
+7. Testovaci skript:
+   - Vytvor skript, ktery otestuje priklady prime_factors(12), prime_factors(100), prime_factors(17), prime_factors(1)
+   
+Poznamky:
+- Funkce ma byt cista, srozumitelna, bez diakritiky v komentarech.
+- Optimalizuj pro rychlost pro stredne velka cisla.

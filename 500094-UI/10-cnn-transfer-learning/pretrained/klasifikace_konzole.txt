@@ -1,0 +1,112 @@
+=== Pouzita sit: DAGNetwork ===
+Pocet vrstev: 68
+Velikost vstupu: 227 x 227 x 3
+Pocet trid (ImageNet): 1000
+
+--- Obrazek 1: obr1.png ---
+Top 1: African grey (19.95 %)
+Top 5:
+  1. African grey                        19.95 %
+  2. drake                               15.04 %
+  3. breastplate                         14.60 %
+  4. sturgeon                            14.21 %
+  5. red-backed sandpiper                12.20 %
+Cas klasifikace: 1.7413 s
+
+--- Obrazek 2: obr10.png ---
+Top 1: conch (51.46 %)
+Top 5:
+  1. conch                               51.46 %
+  2. tiger cat                           14.27 %
+  3. isopod                              13.88 %
+  4. horned viper                        2.64 %
+  5. tabby                               1.14 %
+Cas klasifikace: 0.0249 s
+
+--- Obrazek 3: obr2.png ---
+Top 1: dam (99.94 %)
+Top 5:
+  1. dam                                 99.94 %
+  2. fountain                            0.02 %
+  3. breakwater                          0.01 %
+  4. cliff                               0.00 %
+  5. stone wall                          0.00 %
+Cas klasifikace: 0.0223 s
+
+--- Obrazek 4: obr3.png ---
+Top 1: obelisk (33.85 %)
+Top 5:
+  1. obelisk                             33.85 %
+  2. seashore                            32.50 %
+  3. sandbar                             10.53 %
+  4. geyser                              7.18 %
+  5. beacon                              3.39 %
+Cas klasifikace: 0.0158 s
+
+--- Obrazek 5: obr4.png ---
+Top 1: palace (67.48 %)
+Top 5:
+  1. palace                              67.48 %
+  2. church                              9.29 %
+  3. mosque                              7.63 %
+  4. castle                              6.73 %
+  5. monastery                           6.69 %
+Cas klasifikace: 0.0465 s
+
+--- Obrazek 6: obr5.png ---
+Top 1: snail (98.40 %)
+Top 5:
+  1. snail                               98.40 %
+  2. trilobite                           0.87 %
+  3. slug                                0.28 %
+  4. acorn                               0.20 %
+  5. spindle                             0.04 %
+Cas klasifikace: 0.0053 s
+
+--- Obrazek 7: obr6.png ---
+Top 1: spider web (39.77 %)
+Top 5:
+  1. spider web                          39.77 %
+  2. barn spider                         37.56 %
+  3. garden spider                       21.17 %
+  4. black and gold garden spider        0.65 %
+  5. harvestman                          0.54 %
+Cas klasifikace: 0.0052 s
+
+--- Obrazek 8: obr7.png ---
+Top 1: sidewinder (27.45 %)
+Top 5:
+  1. sidewinder                          27.45 %
+  2. horned viper                        22.75 %
+  3. rock python                         14.28 %
+  4. night snake                         8.62 %
+  5. water snake                         5.47 %
+Cas klasifikace: 0.0040 s
+
+--- Obrazek 9: obr8.png ---
+Top 1: ping-pong ball (31.63 %)
+Top 5:
+  1. ping-pong ball                      31.63 %
+  2. pencil sharpener                    16.38 %
+  3. bell pepper                         8.83 %
+  4. nipple                              8.47 %
+  5. orange                              6.56 %
+Cas klasifikace: 0.0046 s
+
+--- Obrazek 10: obr9.png ---
+Top 1: Rhodesian ridgeback (67.53 %)
+Top 5:
+  1. Rhodesian ridgeback                 67.53 %
+  2. vizsla                              22.79 %
+  3. redbone                             7.83 %
+  4. Irish setter                        1.58 %
+  5. bloodhound                          0.12 %
+Cas klasifikace: 0.0045 s
+
+=== Shrnuti ===
+Pocet obrazku: 10
+Prumerny cas klasifikace: 0.1875 s/obr.
+Median cas klasifikace:   0.0106 s/obr.
+Min/Max cas:              0.0040 s / 1.7413 s
+Vizualizace ulozena do klasifikace_vysledky.png
+Vysledky ulozeny do klasifikace_vysledky.mat

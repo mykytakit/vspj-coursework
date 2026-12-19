@@ -1,0 +1,33 @@
+=== Benchmark hyperparametru - srovnani ===
+Datum: 29-Apr-2026 14:53:27
+Prostredi: 10x10, seed=42, 1000 epizod, klouzavy prumer = 50
+
+--- Experiment 1: ALPHA (gamma=0.9, decay 1.0->0.01) ---
+alpha      odmena_100      cas [s]   
+--------------------------------------
+0.01       +7.25           0.35      
+0.10       +8.26           0.11      
+0.50       +8.27           0.10      
+0.90       +8.26           0.09      
+
+--- Experiment 2: GAMMA (alpha=0.1, decay 1.0->0.01) ---
+gamma      odmena_100      cas [s]   
+--------------------------------------
+0.50       +8.27           0.11      
+0.70       +8.26           0.12      
+0.90       +8.26           0.11      
+0.99       +8.27           0.10      
+
+--- Experiment 3: EPSILON STRATEGIE (alpha=0.1, gamma=0.9) ---
+strategie              odmena_100      cas [s]   
+--------------------------------------------------
+konstantni 0.1         +8.08           0.11      
+decay 1.0 -> 0.01      +8.26           0.10      
+
+=== Strucna interpretace ===
+- ALPHA: prilis nizka (0.01) = pomale ucenia, prilis vysoka (0.9) = nestabilita.
+         Optimum kolem 0.1 - 0.5.
+- GAMMA: nizka (0.5) = kratkozraky agent, slabe planovani; vysoka (0.99) =
+         dalekozraky, ale pomalejsi konvergence. 0.9 je rozumny kompromis.
+- EPS:   konstantni 0.1 = porad bloudi, nikdy nevyuzije naucene plne;
+         decay = na zacatku exploruje, pak vyuziva - typicky vyhravala.

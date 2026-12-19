@@ -1,0 +1,701 @@
+Hra Miny zahajena: 01-Apr-2026 14:59:03
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [4,6], hodnota = -1 (flood-fill: 10 poli)
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+
+Hrac dokoncil: Prohra, tahy: 1, cas: 12.23 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [5,2]
+Agent: mina nalezena na [3,3]
+Agent: mina nalezena na [5,5]
+Agent: mina nalezena na [7,8]
+Agent: mina nalezena na [8,1]
+Agent: mina nalezena na [9,8]
+Agent tah 2: bezpecne pole [2,3]
+Agent tah 3: bezpecne pole [3,4]
+Agent tah 4: bezpecne pole [3,5]
+Agent tah 5: bezpecne pole [4,5]
+Agent tah 6: bezpecne pole [5,6]
+Agent tah 7: bezpecne pole [5,7]
+Agent tah 8: bezpecne pole [5,8] (flood-fill: 7 poli)
+Agent tah 9: bezpecne pole [8,8]
+Agent tah 10: bezpecne pole [9,1]
+Agent: mina nalezena na [4,6]
+Agent tah 11: bezpecne pole [2,4]
+Agent tah 12: bezpecne pole [2,5] (flood-fill: 12 poli)
+Agent tah 13: bezpecne pole [7,9]
+Agent: mina nalezena na [3,8]
+Agent: mina nalezena na [8,9]
+Agent tah 14: bezpecne pole [3,9]
+Agent tah 15: bezpecne pole [9,9]
+Agent: mina nalezena na [1,9]
+Agent tah 16: bezpecne pole [2,9]
+Agent tah 17: NAHODNY vyber [2,2] (zadna jista dedukce)
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+
+Agent dokoncil: Prohra, tahy: 17, cas: 0.2878 s
+Spravne vlajky: 9/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 1          | 17
+Cas (s)          | 12.23      | 0.2878
+Vysledek         | Prohra     | Prohra
+Flood-fill odkryti| 10         | 61
+Vlajky spravne   | 0/10       | 9/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:24:22
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [5,5], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 1, cas: 1.70 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [5,2]
+Agent: mina nalezena na [3,3]
+Agent: mina nalezena na [5,5]
+Agent: mina nalezena na [7,8]
+Agent: mina nalezena na [8,1]
+Agent: mina nalezena na [9,8]
+Agent tah 2: bezpecne pole [2,3]
+Agent tah 3: bezpecne pole [3,4]
+Agent tah 4: bezpecne pole [3,5]
+Agent tah 5: bezpecne pole [4,5]
+Agent tah 6: bezpecne pole [5,6]
+Agent tah 7: bezpecne pole [5,7]
+Agent tah 8: bezpecne pole [5,8] (flood-fill: 7 poli)
+Agent tah 9: bezpecne pole [8,8]
+Agent tah 10: bezpecne pole [9,1]
+Agent: mina nalezena na [4,6]
+Agent tah 11: bezpecne pole [2,4]
+Agent tah 12: bezpecne pole [2,5] (flood-fill: 12 poli)
+Agent tah 13: bezpecne pole [7,9]
+Agent: mina nalezena na [3,8]
+Agent: mina nalezena na [8,9]
+Agent tah 14: bezpecne pole [3,9]
+Agent tah 15: bezpecne pole [9,9]
+Agent: mina nalezena na [1,9]
+Agent tah 16: bezpecne pole [2,9]
+Agent tah 17: NAHODNY vyber [2,2] (zadna jista dedukce)
+
+Agent dokoncil: Prohra, tahy: 17, cas: 0.1546 s
+Spravne vlajky: 9/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 1          | 17
+Cas (s)          | 1.70       | 0.1546
+Vysledek         | Prohra     | Prohra
+Flood-fill odkryti| 10         | 61
+Vlajky spravne   | 0/10       | 9/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:24:38
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [3,5], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 1, cas: 0.86 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [5,8]
+Agent tah 2: NAHODNY vyber [4,9] (zadna jista dedukce)
+Agent: mina nalezena na [3,6]
+Agent: mina nalezena na [6,7]
+Agent: mina nalezena na [6,9]
+Agent tah 3: bezpecne pole [1,7]
+Agent tah 4: bezpecne pole [2,6]
+Agent tah 5: bezpecne pole [4,6]
+Agent tah 6: bezpecne pole [5,6]
+Agent tah 7: bezpecne pole [6,6]
+Agent tah 8: bezpecne pole [6,8]
+Agent: mina nalezena na [1,8]
+Agent: mina nalezena na [3,5]
+Agent tah 9: bezpecne pole [1,5] (flood-fill: 11 poli)
+Agent tah 10: bezpecne pole [1,9]
+Agent tah 11: bezpecne pole [4,5]
+Agent tah 12: bezpecne pole [5,5]
+Agent tah 13: bezpecne pole [6,5]
+Agent tah 14: bezpecne pole [7,5]
+Agent tah 15: bezpecne pole [7,6]
+Agent tah 16: bezpecne pole [7,7]
+Agent: mina nalezena na [3,1]
+Agent: mina nalezena na [3,2]
+Agent: mina nalezena na [6,4]
+Agent tah 17: bezpecne pole [3,3]
+Agent tah 18: bezpecne pole [3,4]
+Agent tah 19: bezpecne pole [4,4]
+Agent tah 20: bezpecne pole [5,4]
+Agent tah 21: bezpecne pole [7,4]
+Agent tah 22: bezpecne pole [8,4] (flood-fill: 26 poli)
+Agent: mina nalezena na [7,8]
+Agent: mina nalezena na [9,8]
+Agent tah 23: bezpecne pole [7,9]
+Agent tah 24: bezpecne pole [8,8]
+Agent tah 25: bezpecne pole [8,9]
+Agent tah 26: bezpecne pole [9,9]
+
+Agent dokoncil: Vyhra, tahy: 26, cas: 0.1794 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 1          | 26
+Cas (s)          | 0.86       | 0.1794
+Vysledek         | Prohra     | Vyhra
+Flood-fill odkryti| 10         | 45
+Vlajky spravne   | 0/10       | 10/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:24:42
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [6,6], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 1, cas: 0.79 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [9,1]
+Agent: mina nalezena na [5,2]
+Agent: mina nalezena na [6,6]
+Agent: mina nalezena na [8,6]
+Agent tah 2: bezpecne pole [5,1]
+Agent tah 3: bezpecne pole [5,6]
+Agent tah 4: bezpecne pole [7,6]
+Agent tah 5: bezpecne pole [9,6]
+Agent tah 6: bezpecne pole [8,7]
+Agent tah 7: bezpecne pole [9,7]
+Agent tah 8: bezpecne pole [8,8]
+Agent tah 9: bezpecne pole [9,8] (flood-fill: 37 poli)
+Agent: mina nalezena na [1,7]
+Agent: mina nalezena na [3,1]
+Agent: mina nalezena na [3,3]
+Agent: mina nalezena na [4,4]
+Agent: mina nalezena na [5,7]
+Agent: mina nalezena na [7,7]
+Agent tah 10: bezpecne pole [3,2]
+Agent tah 11: bezpecne pole [4,2]
+Agent tah 12: bezpecne pole [4,3]
+Agent tah 13: bezpecne pole [6,7]
+
+Agent dokoncil: Vyhra, tahy: 13, cas: 0.1066 s
+Spravne vlajky: 9/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 1          | 13
+Cas (s)          | 0.79       | 0.1066
+Vysledek         | Prohra     | Vyhra
+Flood-fill odkryti| 10         | 58
+Vlajky spravne   | 0/10       | 9/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:24:47
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [1,6], hodnota = 1
+Tah 2: odkryto pole [1,7], hodnota = 1
+Tah 3: odkryto pole [1,6], hodnota = 1
+Tah 4: odkryto pole [2,6], hodnota = 2
+Tah 5: odkryto pole [1,5], hodnota = 1
+Tah 6: odkryto pole [1,4], hodnota = 1
+Tah 7: odkryto pole [2,4], hodnota = -1 (flood-fill: 10 poli)
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+
+Hrac dokoncil: Prohra, tahy: 7, cas: 9.78 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [4,5]
+Agent: mina nalezena na [3,7]
+Agent tah 2: bezpecne pole [6,7]
+Agent tah 3: NAHODNY vyber [1,5] (zadna jista dedukce)
+Agent tah 4: NAHODNY vyber [5,7] (zadna jista dedukce)
+
+Agent dokoncil: Prohra, tahy: 4, cas: 0.0732 s
+Spravne vlajky: 1/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 7          | 4
+Cas (s)          | 9.78       | 0.0732
+Vysledek         | Prohra     | Prohra
+Flood-fill odkryti| 10         | 24
+Vlajky spravne   | 0/10       | 1/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:25:04
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [4,6], hodnota = 1
+Tah 2: odkryto pole [4,7], hodnota = -1 (flood-fill: 10 poli)
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 
+
+Hrac dokoncil: Prohra, tahy: 2, cas: 1.57 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [2,6]
+Agent tah 2: NAHODNY vyber [9,2] (zadna jista dedukce)
+Agent tah 3: NAHODNY vyber [8,7] (zadna jista dedukce)
+Agent tah 4: NAHODNY vyber [3,3] (zadna jista dedukce)
+Agent tah 5: NAHODNY vyber [5,5] (zadna jista dedukce)
+Agent tah 6: NAHODNY vyber [4,7] (zadna jista dedukce)
+
+Agent dokoncil: Prohra, tahy: 6, cas: 0.0070 s
+Spravne vlajky: 0/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 2          | 6
+Cas (s)          | 1.57       | 0.0070
+Vysledek         | Prohra     | Prohra
+Flood-fill odkryti| 10         | 9
+Vlajky spravne   | 0/10       | 0/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:25:31
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [3,5], hodnota = 0 (flood-fill: 50 poli)
+Vlajka pridana na [3,2]
+Vlajka pridana na [2,3]
+Vlajka pridana na [2,2]
+Vlajka pridana na [1,3]
+Tah 2: odkryto pole [3,1], hodnota = 2
+Tah 3: odkryto pole [2,1], hodnota = 2
+Tah 4: odkryto pole [1,1], hodnota = 1
+Tah 5: odkryto pole [1,2], hodnota = 3
+Vlajka pridana na [1,8]
+Vlajka pridana na [1,9]
+Vlajka pridana na [5,9]
+Vlajka pridana na [6,7]
+Tah 6: odkryto pole [6,8], hodnota = 2
+Tah 7: odkryto pole [6,9], hodnota = 1
+Tah 8: odkryto pole [7,8], hodnota = 1
+Tah 9: odkryto pole [7,7], hodnota = 1
+Tah 10: odkryto pole [7,9], hodnota = 0 (flood-fill: 9 poli)
+Vlajka pridana na [8,5]
+Tah 11: odkryto pole [9,4], hodnota = 1
+Tah 12: odkryto pole [9,5], hodnota = 1
+Tah 13: odkryto pole [9,3], hodnota = 1
+Vlajka pridana na [9,2]
+Tah 14: odkryto pole [9,1], hodnota = 1
+
+Hrac dokoncil: Vyhra, tahy: 14, cas: 32.33 s
+Spravne vlajky: 10/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [3,9]
+Agent: mina nalezena na [1,3]
+Agent: mina nalezena na [1,8]
+Agent: mina nalezena na [1,9]
+Agent: mina nalezena na [2,2]
+Agent: mina nalezena na [2,3]
+Agent: mina nalezena na [3,2]
+Agent: mina nalezena na [5,9]
+Agent: mina nalezena na [6,7]
+Agent: mina nalezena na [8,5]
+Agent: mina nalezena na [9,2]
+Agent tah 2: bezpecne pole [3,1]
+Agent tah 3: bezpecne pole [6,8]
+Agent tah 4: bezpecne pole [6,9]
+Agent tah 5: bezpecne pole [7,7]
+Agent tah 6: bezpecne pole [8,6]
+Agent tah 7: bezpecne pole [8,7] (flood-fill: 9 poli)
+Agent tah 8: bezpecne pole [9,1]
+Agent tah 9: bezpecne pole [9,3]
+Agent tah 10: bezpecne pole [9,4]
+Agent tah 11: bezpecne pole [9,5]
+Agent tah 12: bezpecne pole [2,1]
+Agent tah 13: bezpecne pole [1,1]
+Agent tah 14: bezpecne pole [1,2]
+
+Agent dokoncil: Vyhra, tahy: 14, cas: 0.0620 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 14         | 14
+Cas (s)          | 32.33      | 0.0620
+Vysledek         | Vyhra      | Vyhra
+Flood-fill odkryti| 59         | 57
+Vlajky spravne   | 10/10      | 10/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:27:08
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+
+Hrac dokoncil: Nedokonceno, tahy: 0, cas: 1.36 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [5,3]
+Agent: mina nalezena na [2,3]
+Agent: mina nalezena na [2,4]
+Agent: mina nalezena na [5,5]
+Agent: mina nalezena na [7,2]
+Agent tah 2: bezpecne pole [1,3]
+Agent tah 3: bezpecne pole [2,5]
+Agent tah 4: bezpecne pole [3,5]
+Agent tah 5: bezpecne pole [4,5]
+Agent tah 6: bezpecne pole [6,5]
+Agent tah 7: bezpecne pole [7,1]
+Agent tah 8: bezpecne pole [7,3]
+Agent tah 9: bezpecne pole [7,4]
+Agent tah 10: bezpecne pole [7,5]
+Agent: mina nalezena na [8,5]
+Agent tah 11: bezpecne pole [1,4]
+Agent tah 12: bezpecne pole [5,6]
+Agent tah 13: bezpecne pole [6,6]
+Agent tah 14: bezpecne pole [7,6]
+Agent tah 15: bezpecne pole [8,1]
+Agent tah 16: bezpecne pole [8,2]
+Agent tah 17: bezpecne pole [8,3]
+Agent tah 18: bezpecne pole [8,4]
+Agent tah 19: bezpecne pole [8,6]
+Agent: mina nalezena na [1,5]
+Agent: mina nalezena na [4,6]
+Agent: mina nalezena na [9,3]
+Agent tah 20: bezpecne pole [1,6]
+Agent tah 21: bezpecne pole [2,6]
+Agent tah 22: bezpecne pole [3,6]
+Agent tah 23: bezpecne pole [4,7]
+Agent tah 24: bezpecne pole [5,7]
+Agent tah 25: bezpecne pole [6,7] (flood-fill: 13 poli)
+Agent tah 26: bezpecne pole [9,1] (flood-fill: 2 poli)
+Agent tah 27: bezpecne pole [9,4]
+Agent tah 28: bezpecne pole [9,5]
+Agent: mina nalezena na [4,8]
+Agent: mina nalezena na [9,7]
+Agent tah 29: bezpecne pole [1,7] (flood-fill: 9 poli)
+Agent tah 30: bezpecne pole [4,9]
+Agent tah 31: bezpecne pole [9,6]
+
+Agent dokoncil: Vyhra, tahy: 31, cas: 0.1924 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 0          | 31
+Cas (s)          | 1.36       | 0.1924
+Vysledek         | Nedokonceno | Vyhra
+Flood-fill odkryti| 0          | 40
+Vlajky spravne   | 0/10       | 10/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:27:16
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [4,5], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 1, cas: 1.22 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [2,6]
+Agent: mina nalezena na [1,2]
+Agent: mina nalezena na [4,4]
+Agent: mina nalezena na [4,5]
+Agent: mina nalezena na [4,7]
+Agent tah 2: bezpecne pole [2,2]
+Agent tah 3: bezpecne pole [3,2] (flood-fill: 6 poli)
+Agent tah 4: bezpecne pole [4,6]
+Agent tah 5: bezpecne pole [5,7]
+Agent tah 6: bezpecne pole [6,7]
+Agent: mina nalezena na [5,1]
+Agent tah 7: bezpecne pole [1,1]
+Agent tah 8: bezpecne pole [5,2]
+Agent tah 9: bezpecne pole [5,3]
+Agent tah 10: bezpecne pole [5,4]
+Agent tah 11: bezpecne pole [5,5]
+Agent tah 12: bezpecne pole [5,6]
+Agent: mina nalezena na [6,1]
+Agent: mina nalezena na [6,8]
+Agent tah 13: bezpecne pole [6,2]
+Agent tah 14: bezpecne pole [6,3] (flood-fill: 20 poli)
+Agent tah 15: bezpecne pole [6,9]
+Agent: mina nalezena na [7,7]
+Agent: mina nalezena na [8,7]
+Agent: mina nalezena na [9,5]
+Agent tah 16: bezpecne pole [7,8]
+Agent tah 17: bezpecne pole [7,9]
+Agent tah 18: bezpecne pole [9,6]
+Agent tah 19: bezpecne pole [9,7]
+Agent tah 20: bezpecne pole [8,8]
+Agent tah 21: bezpecne pole [8,9] (flood-fill: 3 poli)
+
+Agent dokoncil: Vyhra, tahy: 21, cas: 0.0867 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 1          | 21
+Cas (s)          | 1.22       | 0.0867
+Vysledek         | Prohra     | Vyhra
+Flood-fill odkryti| 10         | 50
+Vlajky spravne   | 0/10       | 10/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:27:21
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [5,4], hodnota = 2
+Tah 2: odkryto pole [5,5], hodnota = 1
+Tah 3: odkryto pole [4,5], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 3, cas: 2.61 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [1,7]
+Agent: mina nalezena na [3,5]
+Agent: mina nalezena na [4,5]
+Agent: mina nalezena na [6,9]
+Agent: mina nalezena na [8,5]
+Agent: mina nalezena na [8,7]
+Agent tah 2: bezpecne pole [3,3]
+Agent tah 3: bezpecne pole [3,4]
+Agent tah 4: bezpecne pole [4,4]
+Agent tah 5: bezpecne pole [7,9]
+Agent tah 6: bezpecne pole [8,4]
+Agent tah 7: bezpecne pole [8,6]
+Agent tah 8: bezpecne pole [8,8]
+Agent tah 9: bezpecne pole [8,9] (flood-fill: 3 poli)
+Agent: mina nalezena na [1,3]
+Agent: mina nalezena na [6,3]
+Agent tah 10: bezpecne pole [2,3]
+Agent tah 11: bezpecne pole [4,3]
+Agent tah 12: bezpecne pole [5,3]
+Agent tah 13: bezpecne pole [7,3]
+Agent tah 14: bezpecne pole [8,3]
+Agent tah 15: bezpecne pole [9,5]
+Agent tah 16: bezpecne pole [9,6]
+Agent tah 17: bezpecne pole [9,7]
+Agent: mina nalezena na [4,2]
+Agent: mina nalezena na [9,3]
+Agent tah 18: bezpecne pole [1,2]
+Agent tah 19: bezpecne pole [2,2]
+Agent tah 20: bezpecne pole [3,2]
+Agent tah 21: bezpecne pole [5,2]
+Agent tah 22: bezpecne pole [6,2]
+Agent tah 23: bezpecne pole [7,2]
+Agent tah 24: bezpecne pole [8,2]
+Agent tah 25: bezpecne pole [9,2]
+Agent tah 26: bezpecne pole [9,4]
+Agent: mina nalezena na [1,1]
+Agent tah 27: bezpecne pole [2,1]
+Agent tah 28: bezpecne pole [3,1]
+Agent tah 29: bezpecne pole [4,1]
+Agent tah 30: bezpecne pole [5,1]
+Agent tah 31: bezpecne pole [6,1] (flood-fill: 4 poli)
+
+Agent dokoncil: Vyhra, tahy: 31, cas: 0.1725 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 3          | 31
+Cas (s)          | 2.61       | 0.1725
+Vysledek         | Prohra     | Vyhra
+Flood-fill odkryti| 10         | 40
+Vlajky spravne   | 0/10       | 10/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:27:29
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [5,5], hodnota = 1
+Tah 2: odkryto pole [5,4], hodnota = 1
+Tah 3: odkryto pole [4,5], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 3, cas: 2.40 s
+Spravne vlajky: 0/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [6,1]
+Agent tah 2: NAHODNY vyber [1,5] (zadna jista dedukce)
+Agent: mina nalezena na [3,2]
+Agent: mina nalezena na [4,5]
+Agent tah 3: bezpecne pole [3,1]
+Agent tah 4: bezpecne pole [3,7]
+Agent tah 5: bezpecne pole [4,2]
+Agent tah 6: bezpecne pole [4,3]
+Agent tah 7: bezpecne pole [4,4]
+Agent tah 8: bezpecne pole [4,6]
+Agent: mina nalezena na [2,7]
+Agent tah 9: bezpecne pole [1,7]
+Agent tah 10: bezpecne pole [2,8]
+Agent tah 11: bezpecne pole [3,8]
+Agent tah 12: bezpecne pole [4,1]
+Agent tah 13: bezpecne pole [4,7] (flood-fill: 13 poli)
+Agent tah 14: bezpecne pole [5,1] (flood-fill: 20 poli)
+Agent: mina nalezena na [6,7]
+Agent: mina nalezena na [7,1]
+Agent: mina nalezena na [8,7]
+Agent: mina nalezena na [9,2]
+Agent: mina nalezena na [9,4]
+Agent tah 15: bezpecne pole [7,7]
+Agent tah 16: bezpecne pole [8,1]
+Agent tah 17: bezpecne pole [9,1]
+Agent tah 18: bezpecne pole [9,3]
+Agent tah 19: bezpecne pole [9,5]
+Agent tah 20: bezpecne pole [9,6]
+Agent tah 21: bezpecne pole [9,7]
+Agent tah 22: NAHODNY vyber [7,8] (zadna jista dedukce)
+
+Agent dokoncil: Prohra, tahy: 22, cas: 0.1132 s
+Spravne vlajky: 8/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 3          | 22
+Cas (s)          | 2.40       | 0.1132
+Vysledek         | Prohra     | Prohra
+Flood-fill odkryti| 10         | 55
+Vlajky spravne   | 0/10       | 8/10
+============================================
+Hra Miny zahajena: 05-Apr-2026 23:27:35
+Mrizka: 9x9, Pocet min: 10
+
+--- FAZE 1: HRAC ---
+Tah 1: odkryto pole [5,5], hodnota = 1
+Tah 2: odkryto pole [7,3], hodnota = 0 (flood-fill: 22 poli)
+Vlajka pridana na [7,1]
+Tah 3: odkryto pole [6,1], hodnota = 1
+Tah 4: odkryto pole [5,1], hodnota = 0 (flood-fill: 11 poli)
+Vlajka pridana na [5,4]
+Tah 5: odkryto pole [4,4], hodnota = 2
+Tah 6: odkryto pole [4,5], hodnota = 2
+Vlajka pridana na [3,4]
+Tah 7: odkryto pole [3,5], hodnota = 1
+Tah 8: odkryto pole [4,6], hodnota = 1
+Tah 9: odkryto pole [5,6], hodnota = 1
+Tah 10: odkryto pole [3,6], hodnota = 0 (flood-fill: 11 poli)
+Vlajka pridana na [2,3]
+Tah 11: odkryto pole [1,3], hodnota = 1
+Tah 12: odkryto pole [1,2], hodnota = 2
+Vlajka pridana na [1,1]
+Vlajka pridana na [5,7]
+Tah 13: odkryto pole [6,7], hodnota = 1
+Tah 14: odkryto pole [6,8], hodnota = 2
+Tah 15: odkryto pole [5,8], hodnota = 3
+Tah 16: odkryto pole [7,7], hodnota = 1
+Tah 17: odkryto pole [7,8], hodnota = 2
+Vlajka pridana na [8,7]
+Tah 18: odkryto pole [8,8], hodnota = 1
+Tah 19: odkryto pole [9,7], hodnota = 1
+Tah 20: odkryto pole [9,8], hodnota = 1
+Tah 21: odkryto pole [8,9], hodnota = 0 (flood-fill: 3 poli)
+Vlajka pridana na [6,9]
+Tah 22: odkryto pole [5,9], hodnota = 2
+Vlajka pridana na [4,8]
+Tah 23: odkryto pole [4,9], hodnota = 1
+Tah 24: odkryto pole [3,9], hodnota = 1
+Tah 25: odkryto pole [3,8], hodnota = 1
+Tah 26: odkryto pole [1,8], hodnota = -1 (flood-fill: 10 poli)
+
+Hrac dokoncil: Prohra, tahy: 26, cas: 39.82 s
+Spravne vlajky: 9/10
+
+--- FAZE 2: AGENT ---
+Agent tah 1: odkryto pole [2,9]
+Agent tah 2: NAHODNY vyber [6,2] (zadna jista dedukce)
+Agent tah 3: NAHODNY vyber [4,3] (zadna jista dedukce)
+Agent tah 4: NAHODNY vyber [3,2] (zadna jista dedukce)
+Agent tah 5: NAHODNY vyber [2,2] (zadna jista dedukce)
+Agent tah 6: NAHODNY vyber [8,8] (zadna jista dedukce)
+Agent tah 7: NAHODNY vyber [3,6] (zadna jista dedukce)
+Agent: mina nalezena na [3,4]
+Agent tah 8: bezpecne pole [3,3]
+Agent tah 9: bezpecne pole [3,8]
+Agent tah 10: bezpecne pole [4,4]
+Agent tah 11: bezpecne pole [2,1]
+Agent tah 12: bezpecne pole [3,1] (flood-fill: 8 poli)
+Agent tah 13: bezpecne pole [3,9]
+Agent tah 14: bezpecne pole [4,9]
+Agent: mina nalezena na [2,3]
+Agent: mina nalezena na [5,4]
+Agent: mina nalezena na [5,7]
+Agent: mina nalezena na [7,1]
+Agent tah 15: bezpecne pole [1,3]
+Agent tah 16: bezpecne pole [5,5]
+Agent tah 17: bezpecne pole [5,6]
+Agent tah 18: bezpecne pole [6,4]
+Agent tah 19: bezpecne pole [7,2]
+Agent tah 20: bezpecne pole [7,3] (flood-fill: 18 poli)
+Agent: mina nalezena na [1,1]
+Agent: mina nalezena na [8,7]
+Agent tah 21: bezpecne pole [1,2]
+Agent tah 22: bezpecne pole [6,7]
+Agent tah 23: bezpecne pole [7,7]
+Agent tah 24: bezpecne pole [7,8]
+Agent tah 25: bezpecne pole [7,9]
+Agent tah 26: bezpecne pole [8,9] (flood-fill: 3 poli)
+Agent tah 27: bezpecne pole [9,7]
+Agent: mina nalezena na [6,9]
+Agent tah 28: bezpecne pole [5,8]
+Agent tah 29: bezpecne pole [6,8]
+Agent: mina nalezena na [1,8]
+Agent: mina nalezena na [4,8]
+Agent tah 30: bezpecne pole [1,9]
+Agent tah 31: bezpecne pole [2,8]
+Agent tah 32: bezpecne pole [5,9]
+
+Agent dokoncil: Vyhra, tahy: 32, cas: 0.2448 s
+Spravne vlajky: 10/10
+
+============================================
+       POROVNANI: HRAC vs. AGENT
+============================================
+                 | Hrac       | Agent
+--------------------------------------------
+Pocet tahu       | 26         | 32
+Cas (s)          | 39.82      | 0.2448
+Vysledek         | Prohra     | Vyhra
+Flood-fill odkryti| 57         | 39
+Vlajky spravne   | 9/10       | 10/10
+============================================

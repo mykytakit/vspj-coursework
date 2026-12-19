@@ -1,0 +1,29 @@
+Agent 1: Autopilot letadla
+
+    P: Bezpečnost letu, úspora paliva, dodržení letového plánu.
+
+    E: Atmosféra, ostatní letadla, letiště, počasí.
+
+    A: Motory (tah), klapky, směrovka, výškovka, podvozek.
+
+    S: Výškoměr, rychloměr, GPS, radar, gyroskop.
+
+Agent 2: Chatbot zákaznické podpory
+
+    P: Spokojenost zákazníka, rychlost odpovědi, procento vyřešených dotazů.
+
+    E: Webové rozhraní e-shopu, databáze produktů, vzkazy od zákazníků.
+
+    A: Textové pole (výstup zpráv), API volání pro sledování zásilek, přesměrování na operátora.
+
+    S: Textový vstup uživatele (klávesnice), historie nákupů, aktuální stav skladu.
+
+Agent 3: Robot třídící odpad
+
+    P: Přesnost vytřídění, rychlost linky, množství nezpracovaného odpadu.
+
+    E: Dopravníkový pás, sběrné kontejnery, různorodý odpad.
+
+    A: Mechanické rameno/chapač, motory pásu, vyhazovací trysky.
+
+    S: Průmyslová kamera, hmotnostní senzor, spektrometr (detekce materiálu).

@@ -1,0 +1,28 @@
+=== Q-Learning trenink - statistiky ===
+Datum: 29-Apr-2026 14:51:28
+
+Prostredi: 10x10
+Pocet pasti: 2
+Pocet zdi:   18
+Seed: rng(42)
+
+Hyperparametry:
+  pocet_epizod = 1000
+  alpha        = 0.1000
+  gamma        = 0.9000
+  eps_start    = 1.0000
+  eps_end      = 0.0100
+  decay        = exponencialni, tau = pocet_epizod/5
+  max_kroky    = 500
+
+Vysledky:
+  Cas treninku: 0.12 s
+  Prum. odmena (poslednich 100 ep.): +8.2710
+  Prum. kroky  (poslednich 100 ep.): 18.29
+  Max odmena: +8.3000
+  Min odmena: -56.4000
+
+Interpretace:
+  Optimalni odmena pro 10x10 + step -0.1 + cil +10:
+  pri minimalni ceste 18 kroku = 18*(-0.1) + 10 = +8.20
+  Dosazene hodnoty kolem +8.3 znamenaji uspesnou konvergenci.

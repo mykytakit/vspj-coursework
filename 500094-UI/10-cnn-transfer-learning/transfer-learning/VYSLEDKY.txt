@@ -1,0 +1,195 @@
+=== VYSLEDKY.txt ===
+=== Transfer Learning - SqueezeNet + Flowers dataset ===
+
+
+1. CELKOVA PRESNOST NA TESTOVACIM SETU
+
+  Validacni presnost (na testovacim setu): 88.71 %
+  Cas treninku:                            39 min 7 sec
+  Pocet epoch:                             10 / 10 (max epochs completed)
+  Pocet iteraci:                           1830 (183 iteraci / epocha)
+  Pocet trenovacich obrazku:               183 iter * batch 16 = ~2928
+  Pocet testovacich obrazku:               cca 730 (20 % z 3660 celkem)
+
+Hodnoceni vysledku:
+  > 60 %  funkcni
+  > 80 %  dobry         <- 88.71 % spada sem
+  > 90 %  velmi dobry
+  > 95 %  vyborny
+
+Dosazena presnost 88.71 % je solidni vysledek vzhledem k:
+  - rozsahu datasetu (cca 3660 obrazku celkem, ~600-900/trida)
+  - feature extractor pristupu (vetsina SqueezeNet je zmrazena,
+    uci se jen 'conv_new' = 1x1 konv. s 5 filtry + klasifikacni vrstva)
+  - relativne kratkemu treninku (10 epoch, ~40 min na CPU)
+  - tomu, ze tridy obsahuji vizualne podobne kvety
+    (daisy <-> dandelion - obe zluto-bile s radialnimi lupinky)
+
+Zaroven je z training-progress okna videt:
+  - validacni presnost se po 3. epose ustalila kolem 86-88 %
+    a od te doby uz roste jen velmi pomalu (< 1 % za epochu)
+  - validacni loss je na konci kolem 0.4 a JESTE klesa, takze
+    sit by mohla byt natrenovana o neco lepe pri vetsim poctu
+    epoch (15-20)
+  - rozdil mezi training accuracy (~95-100 % na konci) a
+    validation accuracy (88.7 %) je cca 7-12 %, coz signalizuje
+    mirne pretrenovani, ale ne dramaticke
+
+
+2. PER-CLASS ACCURACY
+
+(z vystupu vyhodnoceni.m, viz vyhodnoceni_konzole.txt)
+
+  daisy:      85.83 %  (109/127)
+  dandelion:  93.33 %  (168/180)
+  roses:      83.59 %  (107/128)
+  sunflowers: 91.43 %  (128/140)
+  tulips:     87.50 %  (140/160)
+
+  - Nejlepsi presnost: 'dandelion' (93.3 %), tesne za ni 'sunflowers'
+    (91.4 %) - vyrazny zluty kvet s charakteristickym stredem.
+  - Nejhorsi presnost: 'roses' (83.6 %) - vetsina chyb je zamena
+    za 'tulips' (17 z 21 chyb u ruzi).
+  - Ocekaval jsem, ze nejhorsi bude 'daisy' (zamena s dandelion),
+    ale daisy je az druha nejhorsi (85.8 %).
+
+
+3. CAS TRENINKU A HARDWARE
+
+  HW: AMD Ryzen 7 5800X (8 jader / 16 vlaken)
+      NVIDIA GeForce RTX 3070
+  OS: Windows 11 Pro
+
+  Behove prostredi (jak ho zvolil MATLAB pri 'auto'):
+      "Hardware resource: Single CPU"   <-- POZOR: NEpouzilo GPU!
+
+  Cas treninku 10 epoch / 1830 iteraci: 39 minut 7 sekund
+
+POZNAMKA K HARDWARE: Pres to, ze mam RTX 3070 a CUDA, MATLAB
+pri 'ExecutionEnvironment','auto' zvolil "Single CPU" (viditelne
+v training-progress okne, sekce "Other Information"). Mozne priciny:
+  (a) chybi Parallel Computing Toolbox (nutny pro GPU akceleraci
+      treninku v MATLABu - na rozdil od pouhe inference, ktera ma
+      jednodussi GPU podporu)
+  (b) MATLAB nedetekoval CUDA verzi kompatibilni s instalovanou
+      verzi Deep Learning Toolboxu
+  (c) ovladace NVIDIA nejsou aktualizovane na CUDA verzi vyzadovanou
+      MATLABem
+
+Overeni: prikaz 'gpuDevice' v MATLABu by ukazal dostupnou GPU,
+'canUseGPU' by vratil true/false. Pokud true, melo by stacit
+explicitne nastavit 'ExecutionEnvironment','gpu' v trainingOptions.
+
+S explicitnim 'gpu' bych ocekaval zrychleni 5-15x (odhadem
+3-8 minut misto 39). Pro dalsi experimenty (vizualizace aktivaci, prip. retrain
+s vetsim poctem epoch) bych Parallel Computing Toolbox doinstaloval.
+
+
+4. POMOHLA AUGMENTACE DAT?
+
+Pouzite augmentace v transfer_learning.m:
+  - RandRotation     [-15, 15] stupnu
+  - RandXReflection  true (zrcadleni vlevo-vpravo)
+  - RandXTranslation [-10, 10] px (horizontalni posun)
+  - RandYTranslation [-10, 10] px (vertikalni posun)
+
+Porovnani BEZ vs. S augmentaci jsem v ramci 39-minutoveho behu
+neudelal (vyzadoval by druhy beh ~40 min navic). Z trening-progress
+okna je ale videt:
+  (a) training accuracy roste rychleji nez validation accuracy
+      (na konci ~95-100 % vs. 88.7 %), coz je klasicky priznak
+      mirneho pretrenovani
+  (b) bez augmentace by tento rozdil byl pravdepodobne jeste vetsi -
+      sit by se naucila konkretni uhly / pozice / orezy a nemela
+      by sanci generalizovat
+
+Pro Flowers dataset augmentace pomaha protoze:
+  (a) zvetsuje efektivni velikost trenovacich dat (kazda epocha
+      vidi mirne pozmenenou verzi obrazku)
+  (b) kvet vypada pri rotaci / zrcadleni / posunu stale jako kvet
+      (rotace nemeni vyznam - pampeliska je stale pampeliska),
+  (c) snizuje overfitting na konkretni uhly/pozice/orez ramecku
+
+Co bych zlepsil v augmentaci pri dalsim behu:
+  - Pridat RandScale [0.9, 1.1] - simulace ruznych vzdalenosti
+  - Pridat RandContrast nebo color jitter - mohlo by pomoct
+    rozlisovat odstinem zlute u daisy vs. dandelion
+
+
+5. JAKE CHYBY SIT DELA
+
+Chybne klasifikovano 83 z 735 obrazku (11.3 %).
+
+Vystupy z vyhodnoceni.m:
+  - confusion_matrix.png (matice zamen)
+  - chybne_klasifikace.png (prvnich 9 chybnych obrazku)
+  - ../error-analysis/top5_chyby.txt (detailni top-5 pro vsechny chyby)
+  - ../error-analysis/histogram_top1_chyby.png (rozlozeni jistoty u chyb)
+
+Nejcasteji zamenovane dvojice (obema smery, spocitano z top5_chyby.txt):
+    1) roses     <-> tulips      24 zamen  (roses->tulips 17, tulips->roses 7)
+    2) dandelion <-> sunflowers  13 zamen  (dandelion->sunflowers 8, sunflowers->dandelion 5)
+    3) daisy     <-> dandelion   12 zamen  (daisy->dandelion 9, dandelion->daisy 3)
+    4) sunflowers <-> tulips     11 zamen  (tulips->sunflowers 7, sunflowers->tulips 4)
+
+  - roses <-> tulips je jednoznacne nejcastejsi (29 % vsech chyb):
+    u rozevrenych tulipanu se okvetni listky okrouhle prekryvaji
+    a vypadaji jako lupinky ruze.
+  - daisy <-> dandelion, kterou jsem cekal jako hlavni problem,
+    je az treti.
+
+Co maji chybne obrazky obvykle spolecne:
+  (a) podobne barvy mezi tridami (zluta u daisy a dandelion)
+  (b) podobne radialni tvary kvetu
+  (c) detailni zaber jen na okvetni listky bez stebla / listu
+  (d) vice kvetin v jednom kadru
+  (e) neobvykle uhly (pohled shora, makro detail)
+
+Detailni rozbor je v ../error-analysis/analyza_chyb.txt.
+
+
+6. JAK BYCH VYSLEDKY DAL ZLEPSIL
+
+Konkretne pro tento beh (88.71 %), v poradi podle ocekavaneho
+prinosu / namahy:
+
+a) ZAPNOUT GPU (rychlozisk = doinstalovat Parallel Computing Toolbox,
+   pak 'ExecutionEnvironment','gpu')
+   - Z 39 min na ~3-8 min => mohu sije dovolit experimentovat,
+     spustit beh napr. 5x s ruznymi nastavenimi
+   - Bez prinosu k presnosti, ale prerekvizita pro vse dalsi
+
+b) Vice epoch: 15 nebo 20 misto 10
+   - Z trening progress je videt, ze validacni loss jeste klesa
+     na konci (final ~0.4)
+   - Ocekavany prinos: +1-3 % accuracy, ale i riziko vetsiho
+     pretrenovani (training acc se priblizi 100 %)
+
+c) Specificka augmentace:
+   - RandScale [0.9, 1.1] (zmena meritka) - simuluje ruzne
+     vzdalenosti, ktere ve Flowers datasetu jsou
+   - RandContrast nebo color jitter - mohlo by zlepsit rozliseni
+     odstinem zluty u daisy vs. dandelion
+   - Ocekavany prinos: +1-2 %
+
+d) Vetsi sit (po stazeni z Add-Ons):
+   - ResNet-50 (~98 MB) ma o 5-10 % lepsi top-1 accuracy na ImageNet
+     a v transfer learningu na 5 trid by mohla jit nad 92 %
+   - EfficientNet-B0 (~21 MB) je kompromis - mensi, presnejsi
+   - Cena: vetsi netTransfer.mat (velky soubor)
+
+e) Fine-tuning misto feature extractoru:
+   - Odmrazit i hlubsi vrstvy s velmi malym LR (1e-5)
+   - Pri Flowers dataset (~600/trida) by to melo fungovat dobre
+   - Riziko: pretrenovani je vetsi pri male sade dat
+
+f) Vice trenovacich dat:
+   - Najit dalsich 200-300 obrazku problematickych trid
+     (dandelion z ruznych uhlu, vcetne stebli a listu)
+   - Casove nejnarocnejsi, ale nejvic ucinne
+
+
+SHRNUTI ZLEPSENI:
+  Pri kombinaci (a)+(b)+(c) bych ocekaval ~91-92 % presnosti,
+  s (d) +(e) bych se mohl dostat nad 94 %. Soucasnych 88.71 %
+  hodnotim jako dobry vychozi bod.

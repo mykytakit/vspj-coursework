@@ -1,0 +1,102 @@
+================================================================
+RUCNI VYPOCET - XOR SIT S PRAHOVOU AKTIVACNI FUNKCI
+================================================================
+
+Architektura site:
+  Skryty neuron H:  vahy [0.3, 0.3], prah = 0.5
+  Vystupni neuron O: vahy [0.3, 0.3, -0.6], prah = 0.2
+
+Prahova funkce:
+  step(s) = 1  pokud s >= 0
+  step(s) = 0  pokud s < 0
+
+================================================================
+VSTUP (0, 0) -- ocekavany vystup XOR: 0
+================================================================
+
+Skryty neuron H:
+  s_h = x1*0.3 + x2*0.3 = 0*0.3 + 0*0.3 = 0.0
+  s_h - prah = 0.0 - 0.5 = -0.5
+  h = step(-0.5) = 0  (protoze -0.5 < 0)
+
+Vystupni neuron O:
+  s_o = x1*0.3 + x2*0.3 + h*(-0.6) = 0*0.3 + 0*0.3 + 0*(-0.6) = 0.0
+  s_o - prah = 0.0 - 0.2 = -0.2
+  y = step(-0.2) = 0  (protoze -0.2 < 0)
+
+Vysledek: y = 0, ocekavano = 0 --> SPRAVNE ✓
+
+================================================================
+VSTUP (0, 1) -- ocekavany vystup XOR: 1
+================================================================
+
+Skryty neuron H:
+  s_h = x1*0.3 + x2*0.3 = 0*0.3 + 1*0.3 = 0.3
+  s_h - prah = 0.3 - 0.5 = -0.2
+  h = step(-0.2) = 0  (protoze -0.2 < 0)
+
+Vystupni neuron O:
+  s_o = x1*0.3 + x2*0.3 + h*(-0.6) = 0*0.3 + 1*0.3 + 0*(-0.6) = 0.3
+  s_o - prah = 0.3 - 0.2 = 0.1
+  y = step(0.1) = 1  (protoze 0.1 >= 0)
+
+Vysledek: y = 1, ocekavano = 1 --> SPRAVNE ✓
+
+================================================================
+VSTUP (1, 0) -- ocekavany vystup XOR: 1
+================================================================
+
+Skryty neuron H:
+  s_h = x1*0.3 + x2*0.3 = 1*0.3 + 0*0.3 = 0.3
+  s_h - prah = 0.3 - 0.5 = -0.2
+  h = step(-0.2) = 0  (protoze -0.2 < 0)
+
+Vystupni neuron O:
+  s_o = x1*0.3 + x2*0.3 + h*(-0.6) = 1*0.3 + 0*0.3 + 0*(-0.6) = 0.3
+  s_o - prah = 0.3 - 0.2 = 0.1
+  y = step(0.1) = 1  (protoze 0.1 >= 0)
+
+Vysledek: y = 1, ocekavano = 1 --> SPRAVNE ✓
+
+================================================================
+VSTUP (1, 1) -- ocekavany vystup XOR: 0
+================================================================
+
+Skryty neuron H:
+  s_h = x1*0.3 + x2*0.3 = 1*0.3 + 1*0.3 = 0.6
+  s_h - prah = 0.6 - 0.5 = 0.1
+  h = step(0.1) = 1  (protoze 0.1 >= 0)
+
+Vystupni neuron O:
+  s_o = x1*0.3 + x2*0.3 + h*(-0.6) = 1*0.3 + 1*0.3 + 1*(-0.6) = 0.6 - 0.6 = 0.0
+  s_o - prah = 0.0 - 0.2 = -0.2
+  y = step(-0.2) = 0  (protoze -0.2 < 0)
+
+Vysledek: y = 0, ocekavano = 0 --> SPRAVNE ✓
+
+================================================================
+SOUHRN
+================================================================
+
+x1  x2 | skryty (h) | vystup (y) | ocekavano | spravne?
+---------------------------------------------------------
+ 0   0 |     0      |     0      |     0     |   ANO
+ 0   1 |     0      |     1      |     1     |   ANO
+ 1   0 |     0      |     1      |     1     |   ANO
+ 1   1 |     1      |     0      |     0     |   ANO
+
+Uspesnost: 4/4 (100%)
+
+================================================================
+PROC TO FUNGUJE -- INTUICE
+================================================================
+
+Skryty neuron H pocita AND(x1, x2):
+  - Aktivuje se pouze kdyz oba vstupy jsou 1 (s_h = 0.6 > prah 0.5)
+  - Pri jednom vstupu: s_h = 0.3 < 0.5 --> h = 0
+
+Vystupni neuron O pocita OR(x1,x2) AND NOT(AND(x1,x2)) = XOR:
+  - Prime vstupy (W=0.3 kazdy) prispivaji pozitivne --> tendence k OR
+  - Skryty neuron (W=-0.6) prispiva negativne --> "penalizace" za AND
+  - Prah 0.2: jeden vstup staci (0.3 > 0.2), ale dva vstupy s AND
+    se vynuluji (0.6 - 0.6 = 0.0 < 0.2)

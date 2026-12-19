@@ -1,0 +1,346 @@
+=== ANALYZA_PRETRAINED.txt ===
+=== Klasifikace 10 obrazku predtrenovanou siti SqueezeNet ===
+
+
+1. POUZITA SIT A DUVOD VOLBY
+
+Pouzil jsem sit SqueezeNet predtrenovanou na ImageNet (1000 trid, 1.2 M
+trenovacich obrazku). Sit je nactena pres 'squeezenet' v Deep Learning
+Toolboxu - po pridani podpurneho balicku (Add-Ons -> Deep Learning
+Toolbox Model for SqueezeNet Network) je dostupna primo, bez nutnosti
+stahovat dalsich ~50-100 MB jako u ResNet/GoogLeNet.
+
+Klicove parametry:
+  Trida modelu:        DAGNetwork
+  Pocet vrstev:        68
+  Vstupni rozmer:      227 x 227 x 3
+  Pocet vystupnich trid: 1000 (ImageNet)
+  Velikost na disku:   ~5 MB
+  Pocet parametru:     ~1.24 M
+
+Duvody volby:
+  - SqueezeNet pouziva 1x1 + 3x3 konvoluce ve "Fire" modulech misto
+    plne propojenych vrstev a globalni average pooling na konci. Diky
+    tomu ma jen ~1.24 M parametru (oproti ~60 M u AlexNet) pri
+    podobne ImageNet presnosti.
+  - Maly model => rychly inference i na CPU (videl jsem 4-50 ms/obr.
+    po warm-upu, viz sekce 3).
+  - Snadno integrovatelna i pro transfer learning - staci
+    nahradit jen 'conv10' a 'ClassificationLayer_predictions'.
+
+Pro testovani jsem pripravil 10 obrazku s ruznou narocnosti:
+zvirata, stavby, dopravni a domaci predmety, lokalni / specificke
+veci. Cilem bylo videt, jak sit reaguje na (a) typicke ImageNet
+tridy, (b) objekty mimo nej a (c) obrazky s nejednoznacnym kontextem.
+
+
+2. USPESNOST KLASIFIKACE (TOP-1 A TOP-5)
+
+  Top-1 spravne (predikce odpovida skutecnosti): 3 / 10  (30 %)
+  Top-5 spravne (skutecna trida v top-5):        6 / 10  (60 %)
+
+  Skutecnosti a vyhodnoceni po obrazcich (prehledova tabulka):
+
+  #   skutecnost            top-1 predikce        top-1   top-5
+  --  --------------------- --------------------  ------  ------
+  1   Duck                  African grey          ne      ano  (drake = kachor, #2)
+  2   Waterfall             dam                   ne      ne
+  3   Pyramid Giza          obelisk               ne      ne
+  4   Church                palace                ne      ano  (church #2)
+  5   Snail                 snail                 ANO     ano
+  6   Spider na pavucine    spider web            *ANO    ano  (top-5 = same pavouci)
+  7   Snake                 sidewinder            ANO     ano  (sidewinder IS had)
+  8   Rubber duck           ping-pong ball        ne      ne
+  9   Dachshund             Rhodesian ridgeback   ne      ne   (zadny jezevcik v top-5)
+  10  Orange cat            conch                 ne      ano  (tabby #5)
+
+  *obr6 (spider on web): top-1 'spider web' technicky neni "spider", ale
+  vzhledem k tomu, ze pavouk JE NA pavucine, povazuji to za polotrefu.
+  Pokud by hodnotil prisne, top-1 by bylo 2/10. Top-2 ('barn spider',
+  37.6 %) je zase druh pavouka, takze top-5 je s 99.7 % "vse
+  o pavoucich".
+
+Detailni rozbor po obrazcich:
+
+  obr1.png   [SKUTECNOST: Duck]
+             Top-1: African grey (19.95 %), TOP-5 OK (drake #2)
+             Sit je velmi nejista (top-1 jen 20 %). Top-1 'African grey'
+             (papousek) je sice spatne, ale 'drake' (kachor) je v top-5
+             na 2. miste (15 %), takze druh ptaka sit zhruba zachytila.
+             Spolecny rys top-5: vzdy "neco s vyrazym vzorem" - sit
+             primarne klasifikuje podle textury / barvy peri, ne podle
+             siluety.
+
+  obr2.png   [SKUTECNOST: Waterfall]
+             Top-1: dam (99.94 %), TOP-5 NE
+             "Jista chyba". Sit s 99.94 % rekla "prehrada", a v top-5 nema
+             zadny vodopad (waterfall je v ImageNetu jako 'cataract').
+             Predikce davaji smysl - vodopad i prehrada maji svisle
+             padajici masu vody, takze vizualne velmi podobne. Pro tuto
+             siti je to zda se SKUTECNA SLEPA SKVRNA - klasifikuje s
+             max. jistotou nespravnou tridu.
+
+  obr3.png   [SKUTECNOST: Pyramid Giza]
+             Top-1: obelisk (33.85 %), TOP-5 NE
+             ImageNet ma tridu 'obelisk' (vysoka uzka stavba), ale
+             prekvapive NEMA tridu 'pyramid'. Sit musi pyramidu natlacit
+             do nejvizualne podobne tridy, coz je obelisk (stara
+             monumentalni stavba) nebo seashore (poustni / horizont
+             scena). Tesny souboj obelisk vs. seashore (rozdil pod 1.5 %)
+             ukazuje, ze sit je zmatena. Klasicky priklad objektu
+             "mimo ImageNet".
+
+  obr4.png   [SKUTECNOST: Church]
+             Top-1: palace (67.48 %), TOP-5 OK (church #2 = 9.29 %)
+             Polotrefa: 'church' je v top-5 na druhem miste, ale s
+             podstatne nizsim skore nez palace. Top-5 (palace, church,
+             mosque, castle, monastery) je velmi koherentni - vsechno
+             velke historicke / sakralni stavby. Sit "rozumi" tomu, ze
+             jde o velkou monumentalni stavbu, ale neni si jista, jaky
+             typ. Pokud kostel ma vez podobnou zameckym vezem, je
+             zamena s palace pochopitelna.
+
+  obr5.png   [SKUTECNOST: Snail]
+             Top-1: snail (98.40 %), TOP-1 OK
+             Perfektni trefa. Sit je extremne jista (98 %), top-5 je
+             velmi koherentni (snail, trilobite, slug, acorn, spindle -
+             vse organicke / spiralni / zatocite tvary). Snail je
+             "ucebnicova" ImageNet trida.
+
+  obr6.png   [SKUTECNOST: Spider on a spider web]
+             Top-1: spider web (39.77 %), TOP-1 polotrefa
+             Tesny souboj 'spider web' (39.8 %) vs. 'barn spider'
+             (37.6 %). Sit videla pavouka V pavucine a vahala, jestli
+             oznacit obrazek po objektu (pavouk) nebo po dominantnim
+             vzoru (pavucina). V top-5 jsou jen ruzne druhy pavouku
+             plus sama pavucina - secteno 99.7 % "vse o pavoucich".
+             Vzhledem k tomu, ze obrazek doslova ZACHYCUJE pavouka NA
+             pavucine, je top-1 'spider web' obhajitelne spravne.
+
+  obr7.png   [SKUTECNOST: Snake]
+             Top-1: sidewinder (27.45 %), TOP-1 OK
+             Sit JEDNOZNACNE rozpoznava hada - top-5 obsahuje 5 ruznych
+             druhu hadu (sidewinder, horned viper, rock python, night
+             snake, water snake). Skutecnost je obecne "snake", takze
+             jakykoliv druh hada v top-1 je faktickou trefou.
+             Konkretni druh ImageNetu je velmi jemna kategorizace,
+             kterou by i clovek tezko odhadl bez detailu o druzu.
+
+  obr8.png   [SKUTECNOST: Rubber duck]
+             Top-1: ping-pong ball (31.63 %), TOP-5 NE
+             Klasicky pripad objektu mimo ImageNet. ImageNet tridu
+             "rubber duck" nema, takze sit musi natlacit do nejaka
+             ze 1000 stavajicich. Top-5 je velmi heterogenni
+             (ping-pong ball, pencil sharpener, bell pepper, nipple,
+             orange) - sit hada na zaklade obecnych vlastnosti
+             "kulaty svetly objekt na neutralnim pozadi". Heterogenita
+             top-5 je zde diagnostickym signalem, ze sit "nevi".
+
+  obr9.png   [SKUTECNOST: Dachshund (jezevcik)]
+             Top-1: Rhodesian ridgeback (67.53 %), TOP-5 NE
+             Zajimava chyba: sit pomerne sebevedome rekla "Rhodesian
+             ridgeback" s 67 %, ale spravna odpoved je dachshund. V top-5
+             jsou same hnedi / cervene psi (vizsla, redbone, Irish
+             setter, bloodhound) - vesmes velkostredni psi se stredne
+             dlouhou srsti. Dachshund (ktery je maly s velmi kratkyma
+             nohama a typickou siluetou) v top-5 chybi! To naznacuje,
+             ze obrazek mohl byt natocen tak, ze typicke jezevcici rysy
+             (kratke nohy, dlouhe telo) nebyly viditelne - napr. detail
+             hlavy nebo pohled zepredu. ImageNet tridu 'dachshund'
+             obsahuje, ale sit ji proste neaktivovala. "Obecna"
+             kategorie pes je sice v top-5 (vsechno jsou psi), ale
+             konkretni plemeno top-5 nezachytil.
+
+  obr10.png  [SKUTECNOST: Orange cat]
+             Top-1: conch (51.46 %), TOP-5 OK (tabby #5)
+             Velmi prekvapiva chyba. Sit s 51 % rekla "conch" (musle).
+             V top-5 jsou ale dvakrat kockovite (tiger cat #2, tabby #5)
+             a jednou had (horned viper). Pravdepodobne svinuta poloha
+             kocky nebo vlnity vzor srsti aktivoval signal pro "musli /
+             vlnenou texturu". Top-5 zachytil mouratou kocku (tabby) na
+             5. miste (1.14 %), takze technicky top-5 trefa, ale velmi
+             slaba.
+
+
+3. PRUMERNY CAS KLASIFIKACE A HW
+
+  Prumerny cas klasifikace: 0.1875 s/obrazek
+  Medianovy cas:            0.0106 s/obrazek
+  Min cas:                  0.0040 s/obrazek
+  Max cas:                  1.7413 s/obrazek (prvni obrazek - warm-up)
+
+  HW: AMD Ryzen 7 5800X (8 jader / 16 vlaken),
+      NVIDIA GeForce RTX 3070
+  OS: Windows 11 Pro
+  Behove prostredi: 'auto' (MATLAB si vybral GPU = RTX 3070
+                    s podporou CUDA)
+
+Prvni klasifikace trvala 1.74 s, zatimco vsechny ostatni < 0.05 s.
+Tento "warm-up" effect je typicky pro deep learning na GPU - prvni
+inference inicializuje vypocetni graf, alokuje GPU buffery, kompiluje
+CUDA kernely a kopiruje vahy site z RAM do VRAM. Median (0.011 s)
+realisticky ukazuje typicky cas inference, zatimco prumer (0.187 s)
+je zkresleny prave timto prvnim volanim.
+
+Bez warm-up obrazku: prumer 9 zbylych = (0.025 + 0.022 + 0.016 +
+0.047 + 0.0053 + 0.0052 + 0.0040 + 0.0046 + 0.0045) / 9 = 0.0149 s,
+tedy ~67 obrazku/s. To je velmi solidni hodnota pro per-image
+inference (bez batchovani) - pri batchovem zpracovani by RTX 3070
+zvladla i nekolik set obrazku za sekundu.
+
+Porovnani CPU vs. GPU jsem neudelal explicitnim prepnutim
+'ExecutionEnvironment' na 'cpu', ale v literature byva u SqueezeNet
+typicke zrychleni 5-15x oproti CPU pri samotne inferenci. U vetsich
+siti (ResNet-50, VGG-16) je rozdil podstatne vetsi (20-50x).
+
+
+4. CHYBNE / NEJISTE KLASIFIKOVANE OBRAZKY A PRICINY
+
+Po porovnani predikci se skutecnosti je top-1 presnost 3 / 10
+(snail, snake/sidewinder, spider on web). Zbylych 7 z 10 jsou
+chyby s ruznou pricinou:
+
+  obr1.png - Duck klasifikovan jako 'African grey' (19.95 %)
+    Pricina: NEJISTOTA. Sit s top-1 na 20 % v podstate "hada".
+    Top-5 ale obsahuje 'drake' (kachor) na 2. miste, takze cislo
+    ptactva sit videla, jen vybrala spatny druh.
+
+  obr2.png - Waterfall klasifikovan jako 'dam' (99.94 %)
+    Pricina: SLEPA SKVRNA. ImageNet ma tridu 'dam', ale ne
+    explicitni 'waterfall' (nejblize 'cataract' = vodopad
+    / katerakta - takze tridy v ImageNetu fakticky JSOU). Vodopad
+    a prehrada maji vizualne velmi podobnou padajici masu vody.
+    Toto je typ chyby, ktery je v praxi nejnebezpecnejsi - sit
+    JE SI JISTA spatnou odpovedi.
+
+  obr3.png - Pyramid Giza klasifikovana jako 'obelisk' (33.85 %)
+    Pricina: TRIDA NENI V IMAGENETU. Pyramidy nejsou explicitni
+    ImageNet kategorie. Sit musi natlacit do nejvizualne podobne
+    tridy, coz je obelisk (stara monumentalni stavba). Top-2
+    'seashore' (32.5 %) zase reaguje na pisecne pozadi pyramid.
+    Tesny souboj (rozdil 1.4 %) ukazuje, ze sit nema dominantni
+    signal a je rozhodena.
+
+  obr4.png - Church klasifikovan jako 'palace' (67.48 %)
+    Pricina: BLIZKE TRIDY. 'church' je v top-5 na 2. miste.
+    Mezi palac a kostel jsou v ImageNetu vizualne tezko
+    rozpoznatelne hranice (oba maji vysoke veze, kupole, masivni
+    fasadu). Bez explicitniho kriz / detailu jako oltar je to
+    pochopitelne zameneno.
+
+  obr8.png - Rubber duck klasifikovana jako 'ping-pong ball' (31.63 %)
+    Pricina: TRIDA NENI V IMAGENETU. Gumovy kachnik neni samostatna
+    ImageNet trida. Sit hada podle obecnych vlastnosti - "kulaty
+    svetly / barevny objekt na neutralnim pozadi". Heterogenita
+    top-5 (sportovni nacini, kancelarske potreby, zelenina, ovoce)
+    je diagnostickym signalem, ze sit "nevi".
+
+  obr9.png - Dachshund klasifikovan jako 'Rhodesian ridgeback' (67.53 %)
+    Pricina: PLEMENO V TOP-5 CHYBI. Zajimave - ImageNet ma 'dachshund',
+    'standard schnauzer' a vsechny bezne plemen. Pres to v top-5
+    nejsou jezevcici, ale 5 hnedo-cervenych psu se stredne dlouhou
+    srsti. Mozna pricina: obrazek mohl byt detail hlavy / pohled
+    zepredu, kde typicke jezevcici rysy (extremne kratke nohy,
+    velmi dlouhe telo) nebyly videt. Sit videla "hneda kulata
+    hlava se srsti" a vybrala plemeno s tim sedicim.
+
+  obr10.png - Orange cat klasifikovana jako 'conch' (51.46 %)
+    Pricina: PREKVAPIVE VIZUALNE-SPOLECNE FEATURES. Sit aktivovala
+    tridu pro musli (conch) s 51 %. Mozna pricina: kocka byla
+    svinuta do klubicka, jeji zlato-oranzova srst se vlnitym vzorem
+    aktivovala stejne filtry, ktere v ImageNetu reaguji na vlnite,
+    spiralni textury (musle). V top-5 jsou ale dva druhy kocek
+    (tiger cat #2, tabby #5), takze "kocka" je v top-5 zachytena -
+    jen ne v top-1.
+
+
+Velmi jiste predikce (top-1 > 95 %):
+
+  obr2.png - dam (99.94 %)  ->  CHYBA (skutecnost: waterfall)
+    Tato "jista chyba" je v praxi nejhorsi typ chyby - sit nevi,
+    ze nevi. Pri praktickem nasazeni by se tento obrazek dostal
+    pres jakykoli confidence-threshold filtr a byl by spatne
+    zaznamenan jako prehrada bez varovani.
+
+  obr5.png - snail (98.40 %)  ->  SPRAVNE
+    Klasicke ucebnicove ImageNet trefa. Slimak ma velmi
+    rozeznatelny vzor / tvar a sit ho v ImageNetu vidi mockrat.
+
+Tyto dve "jiste" predikce ukazuji obe stranky vysoke jistoty:
+kdyz sit ma pravdu, je extremne presna; kdyz se mylili, je s
+plnou jistotou spatne.
+
+
+5. PREKVAPIVE / ZAJIMAVE VYSLEDKY
+
+a) Plemeno psa misto obecneho "pes" (a chyba u jezevcika):
+   ImageNet ma 120 plemen psu jako samostatne tridy. Sit pro
+   neznamy obrazek psa typicky rozdeluje pravdepodobnost do
+   nekolika podobnych plemen - obr9 ma top-5 plnou hnedo-cervenych
+   psu, jen ne jezevcika, ktery by tam podle vlastnosti psa
+   patril. To naznacuje, ze obrazek nezachytil typicke jezevcici
+   rysy (kratke nohy + dlouhe telo).
+
+b) Top-5 jako "rodina" trid (semanticka koherence):
+   - obr5 top-5: snail + trilobite + slug + acorn + spindle =>
+     vsechno organicke / spiralni objekty -> sit "rozumi"
+   - obr6 top-5: spider web + 4 druhy pavouku => "vse o pavoucich"
+   - obr7 top-5: 5 druhu hadu => "vse hadi"
+   - obr1 top-5: papousek + kachna + brneni + ryba + ptak ->
+     uplna nesourodost -> sit hada
+   Heterogenita top-5 je tedy uzitecny diagnosticky signal toho,
+   jestli sit objektu "rozumi" nebo "hada".
+
+c) Warm-up effect na GPU:
+   Prvni inference 1.74 s vs. dalsi 0.004-0.05 s = ~400x rozdil.
+   V realne aplikaci to znamena nutnost udelat "warm-up volani"
+   pri startu sluzby pred prvnim realnym pozadavkem.
+
+d) Velmi jista CHYBA je horsi nez nejista:
+   obr2 (dam 99.94 %) je v realite waterfall - sit je s plnou
+   jistotou spatne. Pri praxi neni zpusob, jak takovou chybu
+   automaticky odfiltrovat. Naopak nejiste predikce (33 % top-1)
+   se daji zachytit confidence thresholdy a poslat na manualni
+   kontrolu.
+
+e) Objekty mimo ImageNet (waterfall, pyramid, rubber duck):
+   3 z 10 obrazku byly bud uplne mimo ImageNet (rubber duck) nebo
+   na hranici (waterfall, pyramid Giza). U vsech tri sit hadla
+   - jednou jiste (obr2), dvakrat nejiste (obr3, obr8). To
+   potvrzuje, ze pri realnem nasazeni je nutne datasety
+   zkontrolovat, jestli obsahuji prave ImageNet tridy, jinak
+   transfer learning na tu doménu nebude funkovat dobre.
+
+
+6. ZAVER
+
+SqueezeNet v tomto experimentu dosáhla top-1 presnosti 30 %
+(3/10) a top-5 presnosti 60 % (6/10). To je viditelne nizsi nez
+typicke benchmarky na ImageNet (~80 % top-5), protoze muj testovaci
+set obsahoval cilene narocne pripady:
+  - 3 obrazky mimo / na hranici ImageNet (waterfall, pyramid, rubber
+    duck)
+  - 1 obrazek se stitnym detailem psa, kde nelze rozpoznat plemeno
+  - 4 obrazky standardnich ImageNet kategorii (snail, snake, spider,
+    cat) - z toho 3 spravne (75 % uspesnost na "fer" pripadech)
+
+Hlavni poznatky:
+  (a) SqueezeNet je velmi rychla (15 ms / obrazek na RTX 3070 GPU
+      po warm-upu) a velmi mala (5 MB), takze je vhodna i pro
+      mobilni / embedded nasazeni.
+  (b) Vysoka top-1 jistota neznamena automaticky spravnost
+      (obr2: 99.94 % a chyba). Praxi by se nemely brat top-1
+      odpovedi za jiste, ale vzdy zvazit confidence + top-5 +
+      heterogenitu predikci.
+  (c) Top-5 presnost je u jemnyc tried (psi, hadi, pavouci)
+      smysluplnejsi metrika nez top-1, protoze sit casto vraci
+      semanticky spravnou nadkategorii, ale ne presny druh /
+      plemeno.
+  (d) Pri objektech mimo ImageNet sit hada na zaklade obecnych
+      vizualnich vlastnosti, coz vetsinou produkuje heterogenni
+      top-5 - to je pouzitelny signal pro odmitnuti predikce.
+
+Pro transfer learning pouziji prave SqueezeNet, kde
+nahradim posledni 1x1 konvoluci a klasifikacni vrstvu novymi pro
+N trid meho datasetu. Vyhodu maleho SqueezeNet je velmi rychly
+trenink i na CPU - na RTX 3070 to bude jeste vyrazne rychlejsi.

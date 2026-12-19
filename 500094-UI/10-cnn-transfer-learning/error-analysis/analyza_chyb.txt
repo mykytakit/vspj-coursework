@@ -1,0 +1,276 @@
+=== ANALYZA CHYB ===
+=== Sit: SqueezeNet (transfer learning), Dataset: Flowers (5 trid) ===
+
+[ZAKLADNI STATISTIKY CHYB]
+- Pocet obrazku v testovacim setu:                  735
+- Pocet trid:                                       5
+- Celkova presnost (accuracy):                      88.71 % (652 / 735)
+- Celkovy pocet chyb:                               83
+- Procentni chybovost (1 - accuracy):               11.29 %
+
+  Per-class recall (sloupec napravo v confusion matrix):
+    daisy        85.83 %  (109/127)   - 18 chyb
+    dandelion    93.33 %  (168/180)   - 12 chyb
+    roses        83.59 %  (107/128)   - 21 chyb   <- nejnizsi recall
+    sunflowers   91.43 %  (128/140)   - 12 chyb
+    tulips       87.50 %  (140/160)   - 20 chyb
+
+  Per-class precision (radek pod confusion matrix):
+    daisy        92.4 %     - 7.6 % falesne pozitivnich
+    dandelion    90.3 %     - 9.7 % falesne pozitivnich
+    roses        93.0 %     - 7.0 % falesne pozitivnich  <- nejvyssi precision
+    sunflowers   85.9 %     - 14.1 % falesne pozitivnich
+    tulips       83.8 %     - 16.2 % falesne pozitivnich <- nejnizsi precision
+
+  Souhrn z top5_chyby.txt - z 83 chyb celkem:
+    - "Jistych" chyb (top-1 > 80 %):    43 / 83  (51.8 %)
+    - "Hadanych" chyb (top-1 < 40 %):    1 / 83  (1.2 %)
+    - Skutecna trida v top-3:           79 / 83  (95.2 %)
+    - Skutecna trida v top-5:           83 / 83  (100.0 %)
+
+
+[ANALYZA TYPU CHYB]
+
+1. Jsou chyby SOUSTREDENE v jedne tride, nebo ROZLOZENE?
+
+   Chyby NEJSOU rovnomerne rozlozene a maji velmi specificky vzor.
+   Nejvic chyb je u trid 'roses' (21) a 'tulips' (20), nejmen u
+   'dandelion' a 'sunflowers' (po 12).
+
+   Klicovy nalez z confusion matrix: dominantni je dvojice
+   roses <-> tulips. Ze 21 chyb u tridy 'roses' je 17 (81 %!)
+   zamen za 'tulips'. Z 20 chyb u 'tulips' je 7 zamen za 'roses'
+   a dalsich 7 za 'sunflowers'. Tyto dve tridy jsou vizualne
+   nejpodobnejsi - oba kvety maji vrstvene okvetni listky a
+   teple barvy (cervena, ruzova, zluta).
+
+   Druha pozoruhodna asymetrie: 'roses' jsou velmi specificke pri
+   PREDIKCI - sit je predpovi spravne v 93 % pripadu (precision).
+   Kdyz sit rekne "rose", je to s vysokou pravdepodobnosti pravda.
+   Naopak ROZPOZNAT ruzi jako ruzi je tezsi (recall 84 %) - sit
+   ji obcas neuvidi a vraci 'tulip'.
+
+   Trida 'dandelion' ma nejlepsi recall (93 %), pravdepodobne diky
+   vetsimu poctu trenovacich obrazku (180 v test setu => v Flowers
+   datasetu byva pampelisek nejvic, dataset je mirne nevyvazeny).
+
+
+2. Kdy je sit "jista" (top-1 > 80 %) a kdy jen "hada" (top-1 < 40 %)?
+
+   Z 83 chyb je 43 (52 %) "jistych" (top-1 > 80 %) a jen 1 "hadana"
+   (top-1 < 40 %). Sit se tedy vetsinou myli s vysokou jistotou,
+   coz je horsi pripad nez nejiste tipovani (histogram_top1_chyby.png).
+
+   "Jiste" chyby (top-1 > 80 %): typicky obrazky, kde je videt
+   jen jeden kvet detailne, sit ho rozpozna spatne s vysokou
+   jistotou. Specificky ocekavany typ: rose foceny detailne primo
+   do kalichu, kdy se okvetni listky prekryvaji jako u tulipanu =>
+   sit s vysokym skore hlasi tulip. Tyto pripady jsou nejhorsi -
+   sit nevi, ze nevi.
+
+   "Nejiste" predikce (top-1 < 40 %): obrazky se slozitym pozadim,
+   vice kvetinami v kadru, neobvyklym uhlem. Sit vraci 2-3 tipy
+   s podobnym skore - to je vlastne ZDRAVA odpoved. V realne
+   aplikaci bych je odmitl thresholdem confidence < 60 % a poslal
+   na manualni overeni.
+
+   Ocekavany typ "nejiste chyby": sunflower bez vyrazneho tmaveho
+   stredu (pohled z boku, jen okvetni listky) => sit vaha mezi
+   sunflower / dandelion / daisy.
+
+
+3. Co maji CHYBNE OBRAZKY SPOLECNEHO?
+
+   Po prohlednuti chybne_klasifikace.png oznacuji:
+
+   [x] Podobne barvy mezi tridami
+       Vetsina chyb smeruje mezi tridy s prekryvajicimi se barvami:
+       tulip cerveny / oranzovy / ruzovy se zameni za rose,
+       dandelion (zluty) za sunflower (taky zluty), daisy
+       (bila / zluta) za dandelion.
+
+   [x] Podobne tvary
+       roses <-> tulips: oba maji vrstvene okvetni listky tvorici
+       kalich. Pri pohledu na detail kalichu jsou vizualne velmi
+       podobne. Lupinky ruze a okvetni listky tulipu se v urcite
+       faze rozkvetu prekryvaji stejnym zpusobem.
+
+   [ ] Spatne osvetleni / protisvetlo
+       Flowers dataset je vetsinou dobre nasvicen, neni to hlavni
+       problem.
+
+   [x] Maly objekt v obrazku, velke pozadi
+       U sunflowers chyb (12 z 140 = 8.6 %) je casto videt
+       slunecnice jako maly objekt v zelenem poli, kde dominuje
+       pozadi.
+
+   [ ] Castecne zakryty objekt
+       Ve Flowers temer neni.
+
+   [x] Neobvykly uhel zaberu
+       Pohled shora primo do kalichu kvetu (kde sit "ztrati"
+       informaci o steblu, listech, tvaru kalichu z profilu) -
+       typicke u zamen roses <-> tulips.
+
+   [x] Vice kvetin v jednom kadru
+       Sit nema jak rozhodnout, ktery kvet klasifikovat - vetsinou
+       vrati spatnou tridu nebo nizke confidence.
+
+
+
+4. Ktere dve tridy se nejcasteji pletou?
+
+   Hlavni dvojice zamen (z confusion matrix):
+
+   (1) roses -> tulips: 17 chyb
+       Toto je SAMOSTATNE NEJVETSI typ chyby (17 z 83 chyb celkem
+       = 20 %!). Ruze je v urcite faze rozkvetu velmi podobna
+       tulipanu - oba maji vrstvene okvetni listky tvorici kalich.
+       Klic by byly textury lupinku ruze (jemny hedvabovaty vzor)
+       vs. hladka plocha okvetnich listku tulipu, ale na detailnim
+       zaberu kalichu sit toto nerozlisuje dostatecne dobre.
+
+   (2) dandelion -> sunflowers: 8 chyb
+       Obe jsou vyrazne zlute kvety. Pampeliska v pokrocilejsim
+       stadiu rozkvetu (s rozevrenymi okvetnimi listky) muze
+       pripominat miniaturni slunecnici. Sit primarne reaguje na
+       "zluty radialni vzor".
+
+   (3) tulips -> roses: 7 chyb (zpetna zamena)
+       Tato zamena je 2.5x mensi nez opacny smer (17 vs. 7), coz
+       znamena ze ROZPOZNAT tulip jako tulip je snazsi, ale rose
+       byva casto identifikovana jako tulip. Vyrazna asymetrie.
+
+   (4) tulips -> sunflowers: 7 chyb
+       Mene zrejma zamena. Mozna pricina: tulip se spickovymi
+       okvetnimi listky pri pohledu shora muze pripominat zlute
+       slunecnice s protaznymi listky.
+
+   (5) daisy -> dandelion: 9 chyb
+       Klasicka zamena dvou bilo-zlutych radialnich kvetu. Cekal
+       bych, ze toto bude DOMINANTNI typ chyby (jako v typickych
+       ukazkach pro tento dataset), ale ve skutecnosti je to az 3.-4.
+       typ - rozhodne mensi nez roses <-> tulips.
+
+   PREKVAPENI z analyzy: nejvic me prekvapilo, jak RESTRIKTIVNE
+   sit predika tridu 'roses'. V cele matici nikdy nebyl daisy
+   nebo dandelion klasifikovan jako rose (0 chyb). Falesnych
+   pozitivnich u roses je jen 8 (7 z tulipu, 1 ze slunecnic).
+   Sit ma pro ruze velmi specifickou reprezentaci - kdyz hlasi
+   rose, je to vetsinou pravda (precision 93 %), ale obcas ji
+   nezachyti (recall 84 %).
+
+   Naopak nejmene specifickou predikci je 'tulips' (precision
+   83.8 %) - sit ji "vraci" jako bezpecnou volbu, kdyz si neni
+   jista (svedci o tom 17 zamen z roses).
+
+
+[NAVRHY NA ZLEPSENI]
+
+1. Co bych pridal/zmenil v DATECH:
+
+   [x] Vic obrazku ROSES z detailu okvetnich listku
+       Pridat fotky ruze, kde je videt textura lupinku (jemny
+       hedvabovaty vzor), aby se sit naucila odlisovat strukturu.
+       Vyresilo by potencialne 17/83 = 20 % vsech chyb.
+
+   [x] Vic obrazku TULIPS s charakteristickym tvarem kalichu z profilu
+       Tulipan v polozavrenem stavu nebo z profilu ma typicky kalich
+       (siroke okvetni listky, hladky povrch), ktery se od ruze
+       lisi. Tyto fotky by site pomohly s kotvenim na "tulip cup
+       shape" misto na "vrstvene lupinky".
+
+   [ ] Odstranit duplikaty / blizke obrazky
+       Flowers dataset je dost cisty, neni potreba.
+
+   [x] Pridat obrazky s VICE kvetinami v kadru a explicitne
+       definovat, ktery kvet klasifikovat (label = nejvetsi /
+       nejostrejsi kvet). Z chybne_klasifikace.png je videt
+       nekolik takovychto obrazku.
+
+
+2. Co bych zmenil v AUGMENTACI:
+
+   [x] Pridat RandScale [0.9, 1.1]
+       U slunecnic, kde je casto videt jen mensi cast obrazku jako
+       kvet a vetsi pozadi, by RandScale pomohlo - sit by se naucila
+       slunecnici v ruznych meritcich.
+
+   [ ] Omezit RandRotation
+       U kvetin je 15 stupnu OK (kvet je vetsinou symetricky, takze
+       rotace nemeni vyznam) - nemenil bych.
+
+   [x] Pridat color jitter / RandContrast
+       Mohlo by pomoct rozlisovat sub-odstiny zlute (jasne zluta
+       dandelion vs. svetle krem center daisy) a rozlisovat textury
+       (matne lupinky ruze vs. lesklé okvetni listky tulipu).
+
+   [ ] Pridat RandYReflection
+       Nepotrebuje - kvet je radialne / vertikalne symetricky a
+       vertikalni zrcadleni by mohlo zmest tridu (otoceny tulip
+       hlavou dolu vypada divne).
+
+
+3. Co bych zmenil v MODELU:
+
+   [x] Vyzkouset ResNet-50 nebo EfficientNet-B0 misto SqueezeNet
+       O 5-10 % lepsi top-1 accuracy na ImageNet. Pri 88.71 %
+       bych ocekaval rust nad 92 %. POZOR: nutno stahnout pres
+       Add-Ons (~100 MB), netTransfer.mat se zvetsi 10-20x.
+
+   [ ] Fine-tuning misto feature extractoru
+       Pri Flowers datasetu (~600/trida) hrozi mirne overfitting,
+       ktere uz ted vidim z 7-12 % rozdilu mezi training a
+       validation accuracy. Hlubsi vrstvy bych nechal zmrazene.
+
+   [x] Vice epoch - 15 nebo 20 misto 10
+       Z training-progress okna jsem videl, ze validacni loss jeste
+       klesa na 0.4 a stale ma trend dolu. Trening predcasne
+       skoncil. +1-3 % accuracy se da vytlacit jen tim.
+
+   [ ] Mensi learning rate
+       1e-4 je uz pomerne maly; dal bych ho nesnizoval.
+
+   [x] ZAPNOUT GPU TRENINK
+       Ackoliv mam RTX 3070, MATLAB sam zvolil "Single CPU"
+       (chybi mi Parallel Computing Toolbox). Pri zapnutem GPU
+       bych z 39 minut sletel na ~3-8 minut a mohl si dovolit
+       experimentovat s vice nastavenimi.
+
+
+[ZAVER]
+Co jsem se naucil o silne i slabych strankach me site a o datech:
+
+Transfer learning se SqueezeNet dosahl 88.71 % presnosti na 5
+tridach Flowers datasetu - solidni vysledek pro 5 MB sit a 39
+minut treninku na CPU. Potvrzuje, ze i mala sit predtrenovana
+na ImageNet je pouzitelna pro specifickou vizualni domenu, kdyz
+se posledni vrstvy znovu nauci.
+
+Hlavni slabina je velmi konkretni a NEZAVISLA na zadnem mem
+predpokladu: dvojice roses <-> tulips zaberá 24 z 83 chyb (29 %!).
+Cekal bych, ze hlavnim problemem bude daisy <-> dandelion
+(jak se u tohoto datasetu obvykle uvadi), ale skutecna
+nejproblematictejsi dvojice je jina. To je dobra lekce - vlastni
+analyza dat me neda misto, kde slepe verit predpokladum.
+
+Druhe pekne pozorovani: matice zamen je ASYMETRICKA. Ruze sit
+predika restriktivne (kdyz rekne rose, je to skoro vzdycky pravda
+- precision 93 %), ale rozpoznat ruzi (recall 84 %) je tezsi.
+To je vlastnost site, kterou by se dalo vyuzit v praxi - kdyby
+se hlasilo "potencialne rose" jen pri vysoke confidence, mela
+bych vysokou jistotu o spravnosti.
+
+Klicove zjisteni o praxi: vetsina chyb je v top-3 nebo top-5
+(skutecna trida je v top-3 u 79 z 83 chyb a v top-5 u vsech 83). To znamena, ze sit "tusi" spravnou
+odpoved a primarni problem je "porazeni mezi top-1 a top-2".
+V kritickych aplikacich bych:
+  (a) ukazoval uzivateli top-3 misto pouze top-1, NEBO
+  (b) odmital predikce s confidence < ~60 % a posilal je na
+      manualni kontrolu, NEBO
+  (c) pouzil ensemble vice modelu (SqueezeNet + ResNet-50).
+
+Pro zlepseni bych zacal u dat (vic obrazku roses z detailu lupinku
++ vic tulips z profilu), pak teprve zkousel vetsi sit nebo vice
+epoch. A v kazdem pripade bych si konecne zapnul GPU, abych mohl
+experimentovat rychleji.

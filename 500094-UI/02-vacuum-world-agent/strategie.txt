@@ -1,0 +1,13 @@
+Název: Reflexní agent "Zátočka".
+
+Pravidla:
+
+    IF (vidím smetí) THEN (VYSAJ).
+
+    ELSE IF (vidím stěnu) THEN (OTOC_VPRAVO).
+
+    ELSE (POHNI_SE).
+
+Zdůvodnění: Jednoduchá strategie zajišťující, že agent nezůstane stát a vyčistí políčko hned, jak ho najde.
+
+Slabiny: Agent může uvíznout v nekonečném cyklu na okraji prázdné mapy (např. v rohu).

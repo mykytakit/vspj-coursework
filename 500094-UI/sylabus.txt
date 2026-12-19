@@ -1,0 +1,14 @@
+Umělá inteligence – definice, historie a rozdělení oboru, základní pojmy.
+Inteligentní výpočetní agenti.
+Řešení problémů prohledáváním stavového prostoru.
+Prohledávání v komplexním prostředí 
+Soupeřivé prohledávání a hry 
+Znalostní agent, výroková logika.
+Automatizované plánování 
+Úlohy rozhodování 
+Strojové učení 
+Hluboké učení, neuronové sítě.
+Posilované učení 
+Zpracování přirozené řeči 
+Počítačové vidění 
+Robotika 

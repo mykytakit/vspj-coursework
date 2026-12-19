@@ -1,0 +1,26 @@
+=== Bonus: Stochastika + SARSA ===
+Datum: 29-Apr-2026 14:54:20
+
+--- Varianta A: Stochasticke prostredi ---
+metoda                    odmena_100      cas [s]     
+-------------------------------------------------------
+Deterministicke Q-L       +8.26           0.12        
+Stochasticke Q-L (p=0.2)  +7.38           0.20        
+
+Pozorovani: Pri stochastickem prostredi je odmena typicky NIZSI
+(klouzaci agent narazi do zdi nebo pasti pri selhani akce).
+Politika je casto opatrnejsi - drzi se dal od pasti.
+
+--- Varianta B: Q-Learning vs. SARSA ---
+metoda                    odmena_100      cas [s]     
+-------------------------------------------------------
+Q-Learning                +8.26           0.11        
+SARSA                     +8.26           0.11        
+
+Pozorovani: Q-Learning (off-policy) se uci OPTIMALNI politiku
+(predpoklada greedy budouci akce). SARSA (on-policy) se uci
+AKTUALNI politiku (s exploration). V dusledku toho je SARSA
+opatrnejsi v blizkosti pasti - vi, ze obcas explorouje a mohl by
+spadnout. V deterministickem prostredi s nizkym koncovym epsilonem
+jsou rozdily mensi; ve stochastickem nebo s vysokym epsilonem
+SARSA typicky vede k bezpecnejsi politice.

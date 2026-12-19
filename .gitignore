@@ -1,0 +1,30 @@
+# Build outputs
+build/
+dist/
+out/
+bin/
+obj/
+*.o
+*.exe
+*.class
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Secrets and local config
+.env
+*.local.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Downloaded datasets (re-created by scripts)
+dataset/
+*.tgz

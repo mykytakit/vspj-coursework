@@ -1,0 +1,922 @@
+=== TOP-5 PREDIKCE PRO VSECHNY CHYBNE KLASIFIKACE ===
+Sit: SqueezeNet (transfer), Pocet trid: 5, Presnost: 88.71 %
+
+--- Chyba #1 ---
+Soubor:         transfer-learning\dataset\daisy\10391248763_1d16681106_n.jpg
+Skutecna trida: daisy
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                70.51 %
+  2. dandelion             17.86 %
+  3. daisy                 10.78 %   <-- SKUTECNA TRIDA
+  4. roses                  0.66 %
+  5. sunflowers             0.19 %
+
+--- Chyba #2 ---
+Soubor:         transfer-learning\dataset\daisy\1286274236_1d7ac84efb_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             67.55 %
+  2. sunflowers            23.20 %
+  3. daisy                  6.23 %   <-- SKUTECNA TRIDA
+  4. tulips                 2.55 %
+  5. roses                  0.48 %
+
+--- Chyba #3 ---
+Soubor:         transfer-learning\dataset\daisy\15760811380_4d686c892b_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             99.83 %
+  2. daisy                  0.16 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.01 %
+  4. roses                  0.00 %
+  5. sunflowers             0.00 %
+
+--- Chyba #4 ---
+Soubor:         transfer-learning\dataset\daisy\1656856503_447e5b0f03.jpg
+Skutecna trida: daisy
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips               100.00 %
+  2. daisy                  0.00 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.00 %
+  4. roses                  0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #5 ---
+Soubor:         transfer-learning\dataset\daisy\20182559506_40a112f762.jpg
+Skutecna trida: daisy
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            75.98 %
+  2. dandelion             13.08 %
+  3. daisy                 10.81 %   <-- SKUTECNA TRIDA
+  4. tulips                 0.11 %
+  5. roses                  0.01 %
+
+--- Chyba #6 ---
+Soubor:         transfer-learning\dataset\daisy\20685027271_0e7306e7c1_n.jpg
+Skutecna trida: daisy
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            87.10 %
+  2. daisy                 12.90 %   <-- SKUTECNA TRIDA
+  3. dandelion              0.00 %
+  4. roses                  0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #7 ---
+Soubor:         transfer-learning\dataset\daisy\3025866885_22fb0b61c6_n.jpg
+Skutecna trida: daisy
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                52.51 %
+  2. roses                 35.69 %
+  3. daisy                  8.96 %   <-- SKUTECNA TRIDA
+  4. dandelion              2.53 %
+  5. sunflowers             0.31 %
+
+--- Chyba #8 ---
+Soubor:         transfer-learning\dataset\daisy\302782756_d35cb3e468.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             88.72 %
+  2. daisy                 11.10 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.11 %
+  4. tulips                 0.07 %
+  5. roses                  0.00 %
+
+--- Chyba #9 ---
+Soubor:         transfer-learning\dataset\daisy\3633489595_a037a9b7a4_m.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             62.11 %
+  2. daisy                 37.88 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.00 %
+  4. sunflowers             0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #10 ---
+Soubor:         transfer-learning\dataset\daisy\4581199679_867652c3f1_n.jpg
+Skutecna trida: daisy
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                91.05 %
+  2. dandelion              3.93 %
+  3. sunflowers             3.28 %
+  4. daisy                  1.69 %   <-- SKUTECNA TRIDA
+  5. roses                  0.05 %
+
+--- Chyba #11 ---
+Soubor:         transfer-learning\dataset\daisy\476857510_d2b30175de_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             80.94 %
+  2. daisy                 17.83 %   <-- SKUTECNA TRIDA
+  3. sunflowers             1.22 %
+  4. tulips                 0.01 %
+  5. roses                  0.00 %
+
+--- Chyba #12 ---
+Soubor:         transfer-learning\dataset\daisy\5135131051_102d4878ca_n.jpg
+Skutecna trida: daisy
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                96.75 %
+  2. daisy                  3.24 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.01 %
+  4. dandelion              0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #13 ---
+Soubor:         transfer-learning\dataset\daisy\530738000_4df7e4786b.jpg
+Skutecna trida: daisy
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            99.73 %
+  2. daisy                  0.20 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.05 %
+  4. dandelion              0.02 %
+  5. roses                  0.00 %
+
+--- Chyba #14 ---
+Soubor:         transfer-learning\dataset\daisy\5874818796_3efbb8769d.jpg
+Skutecna trida: daisy
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            63.54 %
+  2. dandelion             30.07 %
+  3. daisy                  6.09 %   <-- SKUTECNA TRIDA
+  4. tulips                 0.30 %
+  5. roses                  0.00 %
+
+--- Chyba #15 ---
+Soubor:         transfer-learning\dataset\daisy\6480809573_76a0074b69_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             59.79 %
+  2. daisy                 38.55 %   <-- SKUTECNA TRIDA
+  3. sunflowers             1.08 %
+  4. tulips                 0.34 %
+  5. roses                  0.24 %
+
+--- Chyba #16 ---
+Soubor:         transfer-learning\dataset\daisy\6910811638_aa6f17df23.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             88.78 %
+  2. daisy                 11.13 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.06 %
+  4. tulips                 0.03 %
+  5. roses                  0.00 %
+
+--- Chyba #17 ---
+Soubor:         transfer-learning\dataset\daisy\8348621545_8f02b82662_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             84.81 %
+  2. daisy                 14.70 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.48 %
+  4. tulips                 0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #18 ---
+Soubor:         transfer-learning\dataset\daisy\9244082319_b1f7e2d8b0_n.jpg
+Skutecna trida: daisy
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             97.27 %
+  2. daisy                  2.72 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.00 %
+  4. roses                  0.00 %
+  5. sunflowers             0.00 %
+
+--- Chyba #19 ---
+Soubor:         transfer-learning\dataset\dandelion\140951103_69847c0b7c.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            82.18 %
+  2. dandelion             17.71 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.04 %
+  4. roses                  0.04 %
+  5. tulips                 0.03 %
+
+--- Chyba #20 ---
+Soubor:         transfer-learning\dataset\dandelion\14292205986_da230467ef.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            77.91 %
+  2. dandelion             22.02 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.06 %
+  4. roses                  0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #21 ---
+Soubor:         transfer-learning\dataset\dandelion\14884028290_a1344eb446.jpg
+Skutecna trida: dandelion
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                41.28 %
+  2. daisy                 28.28 %
+  3. dandelion             15.52 %   <-- SKUTECNA TRIDA
+  4. sunflowers            10.23 %
+  5. roses                  4.69 %
+
+--- Chyba #22 ---
+Soubor:         transfer-learning\dataset\dandelion\15821571649_06c4b9a868_n.jpg
+Skutecna trida: dandelion
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 78.83 %
+  2. dandelion             12.78 %   <-- SKUTECNA TRIDA
+  3. sunflowers             8.29 %
+  4. roses                  0.08 %
+  5. tulips                 0.02 %
+
+--- Chyba #23 ---
+Soubor:         transfer-learning\dataset\dandelion\16970837587_4a9d8500d7.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            88.76 %
+  2. dandelion             11.24 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. tulips                 0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #24 ---
+Soubor:         transfer-learning\dataset\dandelion\2039797043_d5b709f275_n.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            47.72 %
+  2. dandelion             45.93 %   <-- SKUTECNA TRIDA
+  3. tulips                 5.94 %
+  4. daisy                  0.41 %
+  5. roses                  0.01 %
+
+--- Chyba #25 ---
+Soubor:         transfer-learning\dataset\dandelion\3372748508_e5a4eacfcb_n.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            30.98 %
+  2. dandelion             27.20 %   <-- SKUTECNA TRIDA
+  3. tulips                22.48 %
+  4. daisy                 19.17 %
+  5. roses                  0.17 %
+
+--- Chyba #26 ---
+Soubor:         transfer-learning\dataset\dandelion\4573886524_5161482ca7_n.jpg
+Skutecna trida: dandelion
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 94.16 %
+  2. tulips                 2.69 %
+  3. dandelion              2.12 %   <-- SKUTECNA TRIDA
+  4. roses                  0.94 %
+  5. sunflowers             0.09 %
+
+--- Chyba #27 ---
+Soubor:         transfer-learning\dataset\dandelion\7222962522_36952a67b6_n.jpg
+Skutecna trida: dandelion
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 87.33 %
+  2. tulips                12.30 %
+  3. dandelion              0.35 %   <-- SKUTECNA TRIDA
+  4. roses                  0.03 %
+  5. sunflowers             0.00 %
+
+--- Chyba #28 ---
+Soubor:         transfer-learning\dataset\dandelion\8475769_3dea463364_m.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            92.07 %
+  2. dandelion              7.86 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.07 %
+  4. daisy                  0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #29 ---
+Soubor:         transfer-learning\dataset\dandelion\8701999625_8d83138124.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            59.83 %
+  2. dandelion             39.70 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.42 %
+  4. tulips                 0.04 %
+  5. roses                  0.00 %
+
+--- Chyba #30 ---
+Soubor:         transfer-learning\dataset\dandelion\8980460785_b5e6842e59_n.jpg
+Skutecna trida: dandelion
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            84.99 %
+  2. dandelion             15.01 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. roses                  0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #31 ---
+Soubor:         transfer-learning\dataset\roses\12238827553_cf427bfd51_n.jpg
+Skutecna trida: roses
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            87.09 %
+  2. roses                 12.53 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.36 %
+  4. daisy                  0.01 %
+  5. dandelion              0.01 %
+
+--- Chyba #32 ---
+Soubor:         transfer-learning\dataset\roses\12450781274_eb78723921.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                67.45 %
+  2. roses                 30.57 %   <-- SKUTECNA TRIDA
+  3. sunflowers             1.13 %
+  4. daisy                  0.53 %
+  5. dandelion              0.32 %
+
+--- Chyba #33 ---
+Soubor:         transfer-learning\dataset\roses\12562723334_a2e0a9e3c8_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                87.26 %
+  2. roses                 12.74 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #34 ---
+Soubor:         transfer-learning\dataset\roses\15190665092_5c1c37a066_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                93.31 %
+  2. roses                  6.64 %   <-- SKUTECNA TRIDA
+  3. dandelion              0.03 %
+  4. sunflowers             0.01 %
+  5. daisy                  0.01 %
+
+--- Chyba #35 ---
+Soubor:         transfer-learning\dataset\roses\16334786972_1b3e71cab8_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                97.50 %
+  2. roses                  2.50 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #36 ---
+Soubor:         transfer-learning\dataset\roses\180613732_3a7aba0b80_n.jpg
+Skutecna trida: roses
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            76.64 %
+  2. tulips                10.50 %
+  3. dandelion              9.48 %
+  4. roses                  2.17 %   <-- SKUTECNA TRIDA
+  5. daisy                  1.21 %
+
+--- Chyba #37 ---
+Soubor:         transfer-learning\dataset\roses\2491600761_7e9d6776e8_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                78.64 %
+  2. roses                 21.36 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #38 ---
+Soubor:         transfer-learning\dataset\roses\2535495431_e6f950443c.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                50.24 %
+  2. roses                 49.76 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #39 ---
+Soubor:         transfer-learning\dataset\roses\2777518561_105abc8cfc_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                65.76 %
+  2. sunflowers            24.76 %
+  3. roses                  7.39 %   <-- SKUTECNA TRIDA
+  4. dandelion              1.07 %
+  5. daisy                  1.01 %
+
+--- Chyba #40 ---
+Soubor:         transfer-learning\dataset\roses\3407482427_49d5c75291_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                97.49 %
+  2. roses                  2.47 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.03 %
+  4. dandelion              0.01 %
+  5. daisy                  0.01 %
+
+--- Chyba #41 ---
+Soubor:         transfer-learning\dataset\roses\3500121696_5b6a69effb_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                73.10 %
+  2. roses                 26.89 %   <-- SKUTECNA TRIDA
+  3. dandelion              0.00 %
+  4. daisy                  0.00 %
+  5. sunflowers             0.00 %
+
+--- Chyba #42 ---
+Soubor:         transfer-learning\dataset\roses\3556123230_936bf084a5_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                90.02 %
+  2. roses                  8.36 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.90 %
+  4. dandelion              0.68 %
+  5. sunflowers             0.04 %
+
+--- Chyba #43 ---
+Soubor:         transfer-learning\dataset\roses\3634244527_e72c47842c_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                54.66 %
+  2. roses                 45.34 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.00 %
+  4. daisy                  0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #44 ---
+Soubor:         transfer-learning\dataset\roses\5159317458_bbb22e2f65_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                63.75 %
+  2. roses                 36.24 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.01 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #45 ---
+Soubor:         transfer-learning\dataset\roses\5182167964_9d1a0be0b8_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                80.50 %
+  2. roses                 19.49 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.01 %
+  4. dandelion              0.00 %
+  5. sunflowers             0.00 %
+
+--- Chyba #46 ---
+Soubor:         transfer-learning\dataset\roses\5840476802_dfa40deb1f_m.jpg
+Skutecna trida: roses
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 93.40 %
+  2. roses                  4.88 %   <-- SKUTECNA TRIDA
+  3. tulips                 1.28 %
+  4. dandelion              0.25 %
+  5. sunflowers             0.20 %
+
+--- Chyba #47 ---
+Soubor:         transfer-learning\dataset\roses\6803363808_9f9ce98186_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                60.50 %
+  2. roses                 39.04 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.28 %
+  4. dandelion              0.15 %
+  5. sunflowers             0.03 %
+
+--- Chyba #48 ---
+Soubor:         transfer-learning\dataset\roses\8394286483_69fe04cc7f.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                89.35 %
+  2. roses                 10.09 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.28 %
+  4. daisy                  0.18 %
+  5. dandelion              0.10 %
+
+--- Chyba #49 ---
+Soubor:         transfer-learning\dataset\roses\8622493424_877ae35ed7.jpg
+Skutecna trida: roses
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 98.56 %
+  2. roses                  1.44 %   <-- SKUTECNA TRIDA
+  3. dandelion              0.00 %
+  4. sunflowers             0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #50 ---
+Soubor:         transfer-learning\dataset\roses\8667746487_781af9e615_n.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                88.44 %
+  2. roses                  8.20 %   <-- SKUTECNA TRIDA
+  3. sunflowers             3.21 %
+  4. dandelion              0.16 %
+  5. daisy                  0.00 %
+
+--- Chyba #51 ---
+Soubor:         transfer-learning\dataset\roses\8692051081_dffa8709e7_m.jpg
+Skutecna trida: roses
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                93.84 %
+  2. roses                  6.16 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #52 ---
+Soubor:         transfer-learning\dataset\sunflowers\1267876087_a1b3c63dc9.jpg
+Skutecna trida: sunflowers
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 99.86 %
+  2. tulips                 0.13 %
+  3. daisy                  0.00 %
+  4. sunflowers             0.00 %   <-- SKUTECNA TRIDA
+  5. dandelion              0.00 %
+
+--- Chyba #53 ---
+Soubor:         transfer-learning\dataset\sunflowers\1484598527_579a272f53.jpg
+Skutecna trida: sunflowers
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 82.74 %
+  2. dandelion             12.41 %
+  3. sunflowers             4.84 %   <-- SKUTECNA TRIDA
+  4. tulips                 0.02 %
+  5. roses                  0.00 %
+
+--- Chyba #54 ---
+Soubor:         transfer-learning\dataset\sunflowers\164668737_aeab0cb55e_n.jpg
+Skutecna trida: sunflowers
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             97.51 %
+  2. sunflowers             2.29 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.10 %
+  4. tulips                 0.08 %
+  5. roses                  0.02 %
+
+--- Chyba #55 ---
+Soubor:         transfer-learning\dataset\sunflowers\164672339_f2b5b164f6.jpg
+Skutecna trida: sunflowers
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion            100.00 %
+  2. sunflowers             0.00 %   <-- SKUTECNA TRIDA
+  3. tulips                 0.00 %
+  4. daisy                  0.00 %
+  5. roses                  0.00 %
+
+--- Chyba #56 ---
+Soubor:         transfer-learning\dataset\sunflowers\20481273479_d459834a3e_n.jpg
+Skutecna trida: sunflowers
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             58.27 %
+  2. sunflowers            41.70 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.02 %
+  4. roses                  0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #57 ---
+Soubor:         transfer-learning\dataset\sunflowers\22478719251_276cb094f9_n.jpg
+Skutecna trida: sunflowers
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             97.53 %
+  2. sunflowers             2.47 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.00 %
+  4. roses                  0.00 %
+  5. tulips                 0.00 %
+
+--- Chyba #58 ---
+Soubor:         transfer-learning\dataset\sunflowers\4625255191_26e17a28c9_n.jpg
+Skutecna trida: sunflowers
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                65.27 %
+  2. sunflowers            21.48 %   <-- SKUTECNA TRIDA
+  3. dandelion             13.10 %
+  4. daisy                  0.14 %
+  5. roses                  0.00 %
+
+--- Chyba #59 ---
+Soubor:         transfer-learning\dataset\sunflowers\5027895361_ace3b731e5_n.jpg
+Skutecna trida: sunflowers
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                83.60 %
+  2. roses                 11.53 %
+  3. sunflowers             4.78 %   <-- SKUTECNA TRIDA
+  4. daisy                  0.08 %
+  5. dandelion              0.01 %
+
+--- Chyba #60 ---
+Soubor:         transfer-learning\dataset\sunflowers\5032376020_2ed312306c.jpg
+Skutecna trida: sunflowers
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                92.99 %
+  2. sunflowers             5.53 %   <-- SKUTECNA TRIDA
+  3. daisy                  1.35 %
+  4. dandelion              0.13 %
+  5. roses                  0.01 %
+
+--- Chyba #61 ---
+Soubor:         transfer-learning\dataset\sunflowers\8081530919_c882d46bb0_n.jpg
+Skutecna trida: sunflowers
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 54.35 %
+  2. sunflowers            31.91 %   <-- SKUTECNA TRIDA
+  3. dandelion             11.75 %
+  4. tulips                 1.71 %
+  5. roses                  0.28 %
+
+--- Chyba #62 ---
+Soubor:         transfer-learning\dataset\sunflowers\9460336948_6ae968be93.jpg
+Skutecna trida: sunflowers
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             98.86 %
+  2. roses                  0.76 %
+  3. sunflowers             0.30 %   <-- SKUTECNA TRIDA
+  4. daisy                  0.05 %
+  5. tulips                 0.03 %
+
+--- Chyba #63 ---
+Soubor:         transfer-learning\dataset\sunflowers\9491955955_d0b2c83834.jpg
+Skutecna trida: sunflowers
+Predikce:       tulips
+Top 5 predikci:
+  1. tulips                88.46 %
+  2. sunflowers            11.15 %   <-- SKUTECNA TRIDA
+  3. dandelion              0.15 %
+  4. roses                  0.13 %
+  5. daisy                  0.11 %
+
+--- Chyba #64 ---
+Soubor:         transfer-learning\dataset\tulips\10094729603_eeca3f2cb6.jpg
+Skutecna trida: tulips
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 42.40 %
+  2. roses                 29.85 %
+  3. tulips                13.55 %   <-- SKUTECNA TRIDA
+  4. dandelion              8.94 %
+  5. sunflowers             5.26 %
+
+--- Chyba #65 ---
+Soubor:         transfer-learning\dataset\tulips\110147301_ad921e2828.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 84.10 %
+  2. tulips                15.89 %   <-- SKUTECNA TRIDA
+  3. sunflowers             0.01 %
+  4. daisy                  0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #66 ---
+Soubor:         transfer-learning\dataset\tulips\13910131718_731353d84c_n.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 62.11 %
+  2. tulips                37.28 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.39 %
+  4. dandelion              0.19 %
+  5. sunflowers             0.03 %
+
+--- Chyba #67 ---
+Soubor:         transfer-learning\dataset\tulips\13997641965_80d5dab542_n.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            45.56 %
+  2. tulips                33.91 %   <-- SKUTECNA TRIDA
+  3. roses                 19.43 %
+  4. dandelion              0.67 %
+  5. daisy                  0.43 %
+
+--- Chyba #68 ---
+Soubor:         transfer-learning\dataset\tulips\14022473102_3b24ca08cb_m.jpg
+Skutecna trida: tulips
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             65.86 %
+  2. tulips                29.28 %   <-- SKUTECNA TRIDA
+  3. sunflowers             4.33 %
+  4. daisy                  0.38 %
+  5. roses                  0.14 %
+
+--- Chyba #69 ---
+Soubor:         transfer-learning\dataset\tulips\14087860553_bf4f8ec56d.jpg
+Skutecna trida: tulips
+Predikce:       daisy
+Top 5 predikci:
+  1. daisy                 54.57 %
+  2. dandelion             19.17 %
+  3. sunflowers            16.34 %
+  4. tulips                 9.85 %   <-- SKUTECNA TRIDA
+  5. roses                  0.06 %
+
+--- Chyba #70 ---
+Soubor:         transfer-learning\dataset\tulips\14266093711_66d18a1e44_n.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 54.43 %
+  2. tulips                42.80 %   <-- SKUTECNA TRIDA
+  3. daisy                  2.61 %
+  4. sunflowers             0.15 %
+  5. dandelion              0.01 %
+
+--- Chyba #71 ---
+Soubor:         transfer-learning\dataset\tulips\16265883604_92be82b973.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 99.66 %
+  2. tulips                 0.33 %   <-- SKUTECNA TRIDA
+  3. daisy                  0.01 %
+  4. sunflowers             0.00 %
+  5. dandelion              0.00 %
+
+--- Chyba #72 ---
+Soubor:         transfer-learning\dataset\tulips\17719248689_cfd5d2f228_n.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            51.68 %
+  2. tulips                35.01 %   <-- SKUTECNA TRIDA
+  3. dandelion              5.52 %
+  4. daisy                  5.22 %
+  5. roses                  2.58 %
+
+--- Chyba #73 ---
+Soubor:         transfer-learning\dataset\tulips\17908793211_ff0f1f81d3_n.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            48.69 %
+  2. tulips                39.72 %   <-- SKUTECNA TRIDA
+  3. dandelion              5.61 %
+  4. daisy                  5.27 %
+  5. roses                  0.72 %
+
+--- Chyba #74 ---
+Soubor:         transfer-learning\dataset\tulips\3447650747_8299786b80_n.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 90.35 %
+  2. tulips                 6.48 %   <-- SKUTECNA TRIDA
+  3. sunflowers             1.29 %
+  4. daisy                  1.29 %
+  5. dandelion              0.60 %
+
+--- Chyba #75 ---
+Soubor:         transfer-learning\dataset\tulips\3459922572_bc8516b5fe_m.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            49.75 %
+  2. tulips                49.29 %   <-- SKUTECNA TRIDA
+  3. roses                  0.72 %
+  4. dandelion              0.24 %
+  5. daisy                  0.01 %
+
+--- Chyba #76 ---
+Soubor:         transfer-learning\dataset\tulips\4442928974_9672d630b2_n.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            61.79 %
+  2. tulips                28.54 %   <-- SKUTECNA TRIDA
+  3. daisy                  7.95 %
+  4. roses                  1.01 %
+  5. dandelion              0.71 %
+
+--- Chyba #77 ---
+Soubor:         transfer-learning\dataset\tulips\4522153453_06437ca3af_m.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 59.86 %
+  2. tulips                35.67 %   <-- SKUTECNA TRIDA
+  3. daisy                  3.74 %
+  4. sunflowers             0.56 %
+  5. dandelion              0.16 %
+
+--- Chyba #78 ---
+Soubor:         transfer-learning\dataset\tulips\5661431592_cea1108261_n.jpg
+Skutecna trida: tulips
+Predikce:       roses
+Top 5 predikci:
+  1. roses                 48.97 %
+  2. tulips                31.64 %   <-- SKUTECNA TRIDA
+  3. daisy                 19.20 %
+  4. dandelion              0.15 %
+  5. sunflowers             0.03 %
+
+--- Chyba #79 ---
+Soubor:         transfer-learning\dataset\tulips\5666286130_1dc6f66f09_n.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            69.79 %
+  2. tulips                22.08 %   <-- SKUTECNA TRIDA
+  3. roses                  7.51 %
+  4. daisy                  0.50 %
+  5. dandelion              0.12 %
+
+--- Chyba #80 ---
+Soubor:         transfer-learning\dataset\tulips\6903831250_a2757fff82_m.jpg
+Skutecna trida: tulips
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             71.78 %
+  2. roses                 13.91 %
+  3. tulips                10.06 %   <-- SKUTECNA TRIDA
+  4. sunflowers             3.15 %
+  5. daisy                  1.10 %
+
+--- Chyba #81 ---
+Soubor:         transfer-learning\dataset\tulips\6936380780_19c26c918a.jpg
+Skutecna trida: tulips
+Predikce:       sunflowers
+Top 5 predikci:
+  1. sunflowers            64.02 %
+  2. tulips                18.42 %   <-- SKUTECNA TRIDA
+  3. roses                 13.69 %
+  4. daisy                  1.96 %
+  5. dandelion              1.92 %
+
+--- Chyba #82 ---
+Soubor:         transfer-learning\dataset\tulips\8521597402_4b6169ba05.jpg
+Skutecna trida: tulips
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             99.86 %
+  2. tulips                 0.12 %   <-- SKUTECNA TRIDA
+  3. roses                  0.01 %
+  4. daisy                  0.01 %
+  5. sunflowers             0.00 %
+
+--- Chyba #83 ---
+Soubor:         transfer-learning\dataset\tulips\8708856019_f3be2353a4_n.jpg
+Skutecna trida: tulips
+Predikce:       dandelion
+Top 5 predikci:
+  1. dandelion             98.26 %
+  2. daisy                  1.25 %
+  3. tulips                 0.26 %   <-- SKUTECNA TRIDA
+  4. roses                  0.15 %
+  5. sunflowers             0.08 %
+
+=== SOUHRN ===
+Pocet chyb celkem:                  83 / 735 (11.3 %)
+Skutecna trida v top-3:             79 / 83 (95.2 %)
+Skutecna trida v top-5:             83 / 83 (100.0 %)
+Pocet "jistych" chyb (top-1 > 80%): 43 / 83
+Pocet "hadanych" chyb (top-1 < 40%): 1 / 83
