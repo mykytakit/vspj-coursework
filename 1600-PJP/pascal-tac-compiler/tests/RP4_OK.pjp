@@ -1,0 +1,23 @@
+program RP4OK(IN,OUT);
+var Ch1, Ch2 : char;
+var Num, Flag : integer;
+begin
+  Ch1 := 'A';
+  Ch2 := #65;
+  Num := 42;
+  Flag := 1;
+  if ((Num > 40) and (Flag = 1)) or (Num < 50) then
+  begin
+    Ch1 := 'X';
+    Num := Num + 1
+  end
+  else
+  begin
+    Ch1 := 'Y';
+    Num := Num - 1
+  end;
+  if Ch1 = 'X' then
+    Flag := 0
+  else
+    Flag := 1
+end.

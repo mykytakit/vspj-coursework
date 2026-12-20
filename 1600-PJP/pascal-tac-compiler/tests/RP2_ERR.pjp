@@ -1,0 +1,18 @@
+program RP2ERR(IN,OUT);
+var
+  P, Q, R, S, Result : integer;
+begin
+  P := 5;
+  Q := 10;
+  R := P < Q;
+  S := P <= Q;
+  Result := (P <= Q) and (Q >= P);
+  if (P = Q) or (P <> Q)
+  begin
+    R := R and Q;
+    P := not Q
+  end;
+  Q := P > R;
+  Result := (Q and R) or (P = 1);
+  P := (R = 100)
+end.

@@ -1,0 +1,17 @@
+program RP2OK(IN,OUT);
+var
+  P, Q, R, S, Result : integer;
+begin
+  P := 5;
+  Q := 10;
+  R := P < Q;
+  S := P <= Q;
+  Result := (P <= Q) and (Q >= P);
+  P := (P = Q) or (P <> Q);
+  Q := not P;
+  R := (P < Q) or (Q > 10);
+  P := (R and Q) or (not P);
+  Q := (P = 5);
+  Result := (Q > R) and (R <= 100);
+  P := P and Q and R
+end.

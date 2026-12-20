@@ -1,0 +1,16 @@
+program RP1OK(IN,OUT);
+var
+  A, B, C, X, Y, Z : integer;
+begin
+  A := 10 + 20;
+  B := A * 5;
+  C := B - A + 3;
+  X := 100 div 7;
+  Y := 45 mod 8;
+  Z := X * Y - C / 2;
+  A := A + B * C;
+  B := (A - C) * (B + 2);
+  X := A - B mod 4;
+  Y := X + Z - C / 3;
+  C := Z - Y + X
+end.

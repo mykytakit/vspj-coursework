@@ -1,0 +1,19 @@
+program RP3OK(IN,OUT);
+var
+  Counter, Sum, Max, Value : integer;
+begin
+  Counter := 0;
+  Sum := 0;
+  Max := 10;
+  while Counter < Max do
+  begin
+    Sum := Sum + Counter;
+    Counter := Counter + 1
+  end;
+  Value := 100;
+  while Value > 0 do
+  begin
+    Value := Value - 10;
+    Sum := Sum + Value
+  end
+end.

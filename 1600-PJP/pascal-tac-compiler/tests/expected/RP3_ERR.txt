@@ -1,0 +1,3 @@
+Zacinam analyzu.
+Syntax error at line 9: syntax error
+Analyza ukoncena syntaktickou chybou.

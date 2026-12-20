@@ -1,0 +1,29 @@
+T0 = 0
+COUNTER = T0
+T1 = 0
+SUM = T1
+T2 = 10
+MAX = T2
+L1:
+T3 = COUNTER < MAX
+if not T3 goto L2
+T4 = SUM + COUNTER
+SUM = T4
+T5 = 1
+T6 = COUNTER + T5
+COUNTER = T6
+goto L1
+L2:
+T7 = 100
+VALUE = T7
+L3:
+T8 = 0
+T9 = VALUE > T8
+if not T9 goto L4
+T10 = 10
+T11 = VALUE - T10
+VALUE = T11
+T12 = SUM + VALUE
+SUM = T12
+goto L3
+L4:

@@ -1,0 +1,4 @@
+Zacinam analyzu.
+Error: unclosed comment at line 11
+Syntax error at line 11: syntax error
+Analyza ukoncena syntaktickou chybou.

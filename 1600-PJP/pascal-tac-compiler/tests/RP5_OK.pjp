@@ -1,0 +1,28 @@
+program RP5OK(IN,OUT);
+var
+  I, J, Result, Flag : integer;
+begin
+  I := 5;
+  J := -10;
+  Flag := 1;
+  while I > 0 do
+  begin
+    if not Flag then
+    begin
+      J := J + I;
+      if J < 0 then
+      begin
+        I := -I;
+        Flag := 0
+      end
+      else
+        I := I - 1
+    end
+    else
+    begin
+      J := J - I;
+      I := I - 1
+    end
+  end;
+  Result := J + -5
+end.
